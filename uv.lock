@@ -430,6 +430,7 @@ dependencies = [
     { name = "pandera" },
     { name = "pyyaml" },
     { name = "quarto" },
+    { name = "requests" },
     { name = "scikit-learn" },
     { name = "vl-convert-python" },
 ]
@@ -447,6 +448,7 @@ requires-dist = [
     { name = "pandera", specifier = "==0.36.0" },
     { name = "pyyaml", specifier = "==6.0.3" },
     { name = "quarto", specifier = "==0.1.0" },
+    { name = "requests", specifier = "==2.34.2" },
     { name = "scikit-learn", specifier = "==1.9.1" },
     { name = "vl-convert-python", specifier = "==1.9.0.post1" },
 ]
