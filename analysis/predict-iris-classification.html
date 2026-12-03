@@ -2258,7 +2258,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </header>
 
 
-<div id="4deb7904" class="cell" data-execution_count="1">
+<div id="1c5692f7" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> zipfile</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -2301,7 +2301,7 @@ Figure 1: The three iris species in the data set, with a petal and a sepal labe
 <section id="data" class="level2">
 <h2 class="anchored" data-anchor-id="data">Data</h2>
 <p>For this project, we used the Iris data set (Fisher, 1936) from the University of California, Irvine (UCI) Machine Learning Repository. Each row describes one iris flower with five columns: four measurements in centimetres (sepal length, sepal width, petal length and petal width) and the flower’s species (<em>Iris setosa</em>, <em>Iris versicolor</em> or <em>Iris virginica</em>). The data contain 150 flowers, 50 of each species, and are shared under a Creative Commons Attribution 4.0 International (CC BY 4.0) license. The code below downloads the zipped data from the repository and saves it, along with its extracted files, to the <code>data/raw</code> folder.</p>
-<div id="93c6a9df" class="cell" data-execution_count="2">
+<div id="de701d64" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># check for data folders, create them if they do not exist</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>os.makedirs(<span class="st">&quot;../data/raw&quot;</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>os.makedirs(<span class="st">&quot;../data/processed&quot;</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
@@ -2320,7 +2320,7 @@ Figure 1: The three iris species in the data set, with a petal and a sepal labe
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    zip_ref.extractall(<span class="st">&quot;../data/raw&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The archive contains two copies of the data. The file <code>iris.data</code> has two known errors, in the 35th and 38th flowers (Bezdek et al., 1999), and <code>bezdekIris.data</code> corrects them, so we used the corrected file. The file has no header row, so we named the columns when reading it in.</p>
-<div id="e6ed213d" class="cell" data-execution_count="3">
+<div id="6c7df73c" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># read in the corrected data file and name the columns</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (the raw file has no header row)</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>column_names <span class="op">=</span> [</span>
@@ -2402,7 +2402,7 @@ Figure 1: The three iris species in the data set, with a petal and a sepal labe
 <section id="data-cleaning" class="level3">
 <h3 class="anchored" data-anchor-id="data-cleaning">Data cleaning</h3>
 <p>We confirmed that there were 150 rows, with 50 flowers of each species, and that the data contained no missing values. We then removed the “Iris-” prefix from the species names to make the figures and tables that follow easier to read, and saved the cleaned data to the data/processed folder.</p>
-<div id="814b3bbd" class="cell" data-execution_count="4">
+<div id="f0adbfa4" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(iris.shape)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>iris.info()</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(iris.isna().<span class="bu">sum</span>())</span>
@@ -2446,7 +2446,7 @@ Name: count, dtype: int64</code></pre>
 <section id="splitting-the-data" class="level3">
 <h3 class="anchored" data-anchor-id="splitting-the-data">Splitting the data</h3>
 <p>Before any data exploration or preprocessing, we split the data, with 80% allocated to the training set and 20% to the test set. Because the data set is small, we wanted to give the models as much training data as possible. The split was stratified by species so that each set has the same species proportions, and a random seed was set for reproducibility. We then separated the features from the target, since scikit-learn takes them as separate inputs. Finally, because our analysis compares more than one model, we defined a feature group for each model to select from the same training and test sets. This means every model is trained on the same flowers and evaluated on the same flowers, which keeps the comparison fair.</p>
-<div id="e82121b9" class="cell" data-execution_count="5">
+<div id="edc5ab59" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>iris_train, iris_test <span class="op">=</span> train_test_split(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    iris, test_size<span class="op">=</span><span class="fl">0.20</span>, random_state<span class="op">=</span><span class="dv">522</span>, stratify<span class="op">=</span>iris[<span class="st">&#39;species&#39;</span>])</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2470,7 +2470,7 @@ Name: count, dtype: int64</code></pre>
 <p>Logistic regression, as implemented in scikit-learn (Pedregosa et al., 2011), was used to build two classification models, one using sepal measurements and one using petal measurements, to compare which group of measurements better predicts iris species. Together, the two models use all four measurements in the data set. Both models were fitted with identical preprocessing (standardizing the features) and the same hyperparameter tuning (the inverse regularization strength, C, chosen using 5-fold cross-validation on the training set): the sepal model uses sepal length and sepal width, and the petal model uses petal length and petal width. Keeping everything else identical allowed us to attribute any difference in performance to the feature group.</p>
 <p>All four measurements are continuous and share the same units, but logistic regression’s regularization penalizes all coefficients equally, so we standardized each measurement to have a mean of 0 and a standard deviation of 1. The scaler is placed inside each model’s pipeline, so it is learned from the training data only, and within cross-validation from each fold’s training portion only. As a result, no information from the validation or test data leaks into it.</p>
 <p>For our evaluation metric, we used accuracy, which represents the proportion of flowers whose species is predicted correctly. Because the three species are equally represented in the data, accuracy is a fair and easily interpretable metric. All models were evaluated with the same metric, the same cross-validation folds and the same test set, so they can be compared directly.</p>
-<div id="9610f679" class="cell" data-execution_count="6">
+<div id="52f6914e" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># create one preprocessor per feature group: select that group&#39;s columns and scale them</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_preprocessor(features):</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> make_column_transformer(</span>
@@ -2482,7 +2482,7 @@ Name: count, dtype: int64</code></pre>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>sepal_preprocessor <span class="op">=</span> make_preprocessor(sepal_features)</span>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>petal_preprocessor <span class="op">=</span> make_preprocessor(petal_features)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="172b87b1" class="cell" data-execution_count="7">
+<div id="e91ed049" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># define search space for tuning C, and specify cross-validation fold count</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>param_grid <span class="op">=</span> {<span class="st">&quot;logisticregression__C&quot;</span>: [<span class="fl">0.001</span>, <span class="fl">0.01</span>, <span class="fl">0.1</span>, <span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>]}</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>cv_folds <span class="op">=</span> <span class="dv">5</span></span>
@@ -2496,7 +2496,7 @@ Name: count, dtype: int64</code></pre>
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> search</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>We then applied the same tuning procedure to the sepal measurements and to the petal measurements, giving one tuned model per feature group. Tuning results and test set performance are reported in the Results &amp; Discussion section.</p>
-<div id="6b5e1925" class="cell" data-execution_count="8">
+<div id="3b6840fb" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># fit one tuned model per feature group</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>sepal_model <span class="op">=</span> fit_species_model(sepal_preprocessor)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>petal_model <span class="op">=</span> fit_species_model(petal_preprocessor)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2508,7 +2508,7 @@ Name: count, dtype: int64</code></pre>
 <section id="exploratory-data-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory data analysis</h3>
 <p>In the training data, the three species have similar sepal widths but differ more clearly in sepal length, and they differ strongly in both petal length and petal width. Setosa has much smaller petals than the other two species, while versicolor and virginica overlap more.</p>
-<div id="8557c75d" class="cell" data-execution_count="9">
+<div id="6db9ddb3" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># summarize each measurement by species (training data only):</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># mean, with standard deviation in brackets</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>measurement_labels <span class="op">=</span> {</span>
@@ -2585,7 +2585,7 @@ Name: count, dtype: int64</code></pre>
 </div>
 <p>Table 1: Mean (standard deviation) of each measurement by species in the training data.</p>
 <p>In the petal plot, the three species form fairly distinct clusters, with setosa clearly separated and only a small overlap between versicolor and virginica. In the sepal plot, setosa is still distinct, but versicolor and virginica overlap substantially. This suggests the petal measurements may predict species better than the sepal measurements, which is what our models try to answer directly.</p>
-<div id="1fee376c" class="cell" data-execution_count="10">
+<div id="96e41de1" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># scatter plot of two measurements in the training data, coloured by species</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> species_scatter(x, y, x_title, y_title, title):</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> alt.Chart(iris_train, title<span class="op">=</span>title).mark_point(</span>
@@ -2617,22 +2617,22 @@ Name: count, dtype: int64</code></pre>
 <div class="cell-output cell-output-display" data-execution_count="10">
 
 <style>
-#altair-viz-b674a755a0664d028acad581b0ff0d36.vega-embed {
+#altair-viz-f63b71af15d249f6a363bc51ae05fe93.vega-embed {
 width: 100%;
 display: flex;
 }
-#altair-viz-b674a755a0664d028acad581b0ff0d36.vega-embed details,
-#altair-viz-b674a755a0664d028acad581b0ff0d36.vega-embed details summary {
+#altair-viz-f63b71af15d249f6a363bc51ae05fe93.vega-embed details,
+#altair-viz-f63b71af15d249f6a363bc51ae05fe93.vega-embed details summary {
 position: relative;
 }
 </style>
-<div id="altair-viz-b674a755a0664d028acad581b0ff0d36"></div>
+<div id="altair-viz-f63b71af15d249f6a363bc51ae05fe93"></div>
 <script type="text/javascript">
   var VEGA_DEBUG = (typeof VEGA_DEBUG == "undefined") ? {} : VEGA_DEBUG;
   (function(spec, embedOpt){
     let outputDiv = document.currentScript.previousElementSibling;
-    if (outputDiv.id !== "altair-viz-b674a755a0664d028acad581b0ff0d36") {
-      outputDiv = document.getElementById("altair-viz-b674a755a0664d028acad581b0ff0d36");
+    if (outputDiv.id !== "altair-viz-f63b71af15d249f6a363bc51ae05fe93") {
+      outputDiv = document.getElementById("altair-viz-f63b71af15d249f6a363bc51ae05fe93");
     }
 
     const paths = {
@@ -2685,7 +2685,7 @@ position: relative;
 </div>
 </div>
 <p>Figure 1: Sepal measurements (left) and petal measurements (right) of the flowers in the training data, coloured by species.</p>
-<div id="5fc9fa3b" class="cell" data-execution_count="11">
+<div id="1b6f0256" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>species_order <span class="op">=</span> [<span class="st">&quot;setosa&quot;</span>, <span class="st">&quot;versicolor&quot;</span>, <span class="st">&quot;virginica&quot;</span>]</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>models <span class="op">=</span> {</span>
