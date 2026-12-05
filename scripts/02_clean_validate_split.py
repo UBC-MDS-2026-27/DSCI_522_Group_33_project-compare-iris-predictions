@@ -2,7 +2,8 @@
 
 This script reads the raw data, validates the data with 11 validation checks, cleans
 the data, and then writes the split data into a training set and test set. Any failed 
-check stops the script with an error before any data is written, so a person can review the problem.
+check stops the script with an error before any data is written, so a person can 
+review the problem.
 
 The checks are numbered following the data validation checklist on:
 https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation.html#data-validation-checklist
@@ -38,8 +39,6 @@ FEATURES = list(VALUE_RANGES)
 COLUMN_NAMES = FEATURES + ["species"]
 # the species names as they are written in the raw file
 RAW_SPECIES = ["Iris-setosa", "Iris-versicolor", "Iris-virginica"]
-
-
 # data set is documented as having no missing values
 MAX_MISSING = 0
 # data contains 1 duplicate; 
@@ -52,6 +51,7 @@ MAX_TARGET_CORRELATION = 0.95
 # check for potentially copied columns, higher than standard as
 # iris features are expected to be correlated
 MAX_FEATURE_CORRELATION = 0.98
+
 
 @click.command()
 @click.option(
@@ -174,10 +174,51 @@ def main(raw_data, write_to, seed):
     # remove the "Iris-" prefix to make figures and tables easier to read
     iris["species"] = iris["species"].str.removeprefix("Iris-")
 
+    # split the data into training (80%) and test (20%) sets
     iris_train, iris_test = train_test_split(
         iris, test_size=0.20, random_state=seed, stratify=iris["species"]
     )
 
+    # The correlation checks use the training data only,
+    # so we don't learn anything from the test data.
+    # A constant feature has no correlation (NaN), so checks 10 and 11 can't
+    # check it. It can't help to predict the species either.
+    constant = [f for f in FEATURES if iris_train[f].nunique() == 1]
+    if constant:
+        raise click.ClickException(
+            f"These features have only one value: {', '.join(constant)}"
+        )
+
+    # check 10: no anomalous correlations between target and features
+    # The species is not a number, so we check each species against the rest
+    # (1 for this species, 0 for the others).
+    anomalous = []
+    for species in iris_train["species"].unique():
+        is_species = (iris_train["species"] == species).astype(int)
+        correlations = iris_train[FEATURES].corrwith(is_species).abs()
+        for feature, value in correlations.items():
+            if value > MAX_TARGET_CORRELATION:
+                anomalous.append(f"{feature} and {species}: {value:.3f}")
+    if anomalous:
+        raise click.ClickException(
+            "Anomalous correlations between the species and these features:\n"
+            + "\n".join(anomalous)
+        )
+    
+    # check 11: no anomalous correlations between features
+    correlations = iris_train[FEATURES].corr().abs()
+    anomalous = []
+    for i, first in enumerate(FEATURES):
+        for second in FEATURES[i + 1 :]:
+            if correlations.loc[first, second] > MAX_FEATURE_CORRELATION:
+                anomalous.append(
+                    f"{first} and {second}: {correlations.loc[first, second]:.3f}"
+                )
+    if anomalous:
+        raise click.ClickException(
+            "Anomalous correlations between these features:\n" + "\n".join(anomalous)
+        )
+        
     os.makedirs(write_to, exist_ok=True)
     iris.to_csv(os.path.join(write_to, "iris_clean.csv"), index=False)
     iris_train.to_csv(os.path.join(write_to, "iris_train.csv"), index=False)
