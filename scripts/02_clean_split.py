@@ -7,6 +7,8 @@ checks throws an error to be reviewed.
 The checks are numbered following the data validation checklist on:
 https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation.html#data-validation-checklist
 
+The validation checks on this script are adapted from the template script from
+https://github.com/UBC-MDS/DSCI_522_project-template-breast-cancer-predictor/blob/2.0.0/scripts/validate_split_data.py
 
 Usage (from the root of the repository):
     uv run python scripts/02_clean_split.py \
@@ -15,6 +17,7 @@ Usage (from the root of the repository):
         --seed 522
 """
 
+from email import header
 import os
 
 import click
@@ -33,7 +36,10 @@ VALUE_RANGES = {
 }
 
 FEATURES = list(VALUE_RANGES)
-COLUMN_NAMES = ["id", "species"] + FEATURES
+COLUMN_NAMES = ["species"] + FEATURES
+# the species names as they are written in the raw file
+RAW_SPECIES = ["Iris-setosa", "Iris-versicolor", "Iris-virginica"]
+
 
 # data set is documented as having no missing values
 MAX_MISSING = 0
@@ -70,11 +76,34 @@ def main(raw_data, write_to, seed):
     The correlation checks happen after the split to prevent data leakage.
     """
 
+    # check 1: correct file format (a comma-separated .data file with no header)
+    if not raw_data.endswith(".data"):
+        raise click.ClickException(f"Expected a .data file, but got {raw_data}.")
+    try:
+        # Completely blank lines (such as those at the end of the file) are
+        # skipped. A line of only commas is still read, as an empty row,
+        # so check 3 can find it.
+        iris = pd.read_csv(raw_data, header=None)
+    except (pd.errors.ParserError, pd.errors.EmptyDataError, UnicodeDecodeError) as e:
+        raise click.ClickException(f"{raw_data} is not a comma-separated file: {e}")
 
-    # The raw file has no header row. Naming the columns after reading gives an
-    # error if there are too many or too few (names= in read_csv would hide it).
-    iris = pd.read_csv(raw_data, header=None)
-    iris.columns = FEATURES + ["species"]
+    # check 2: correct column names
+    # The file has no header, so we name the columns ourselves. The names can
+    # only be right if there are as many columns as names.
+    if iris.shape[1] != len(COLUMN_NAMES):
+        raise click.ClickException(
+            f"Expected {len(COLUMN_NAMES)} columns, but found {iris.shape[1]}."
+        )    
+    iris.columns = COLUMN_NAMES
+
+    # check 3: no empty observations
+    # We stop here, because an empty row would also fail most checks below.
+    empty = iris.index[iris.isna().all(axis="columns")]
+    if not empty.empty:
+        raise click.ClickException(
+            "Empty rows found at these row numbers: "
+            + ", ".join(str(i + 1) for i in empty)
+        )
 
     # remove the "Iris-" prefix to make figures and tables easier to read
     iris["species"] = iris["species"].replace(
