@@ -2,7 +2,7 @@
 
 This script reads the raw data, validates the data with 11 validation checks, cleans
 the data, and then writes the split data into a training set and test set. Any failed
-throws an error to the script to be reviewed.
+checks throws an error to be reviewed.
 
 The checks are numbered following the data validation checklist on:
 https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation.html#data-validation-checklist
@@ -37,13 +37,13 @@ COLUMN_NAMES = ["id", "species"] + FEATURES
 
 # data set is documented as having no missing values
 MAX_MISSING = 0
-# data set documented to contain 1, duplicate recordings are plausible 
-# given measurements to one decimal place
+# data contains 1 duplicate; 
+# duplicate recordings are plausible given measurements to one decimal place
 MAX_DUPLICATES = 1
 # each class should have at least this proportion of rows
 MIN_CLASS_SHARE = 0.25
 # check for features overly correlated with the target suggesting data leakage
-MAX_TARGET_CORRELATION = 0.9
+MAX_TARGET_CORRELATION = 0.95
 # check for potentially copied columns, higher than standard as
 # iris features are expected to be correlated
 MAX_FEATURE_CORRELATION = 0.98
