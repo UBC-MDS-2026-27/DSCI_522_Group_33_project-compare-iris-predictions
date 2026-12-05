@@ -1,7 +1,7 @@
 """Clean and validate the raw Iris data, then split it into train and test sets.
 
 This script reads the raw data, validates the data with 11 validation checks, cleans
-the data, and then writes the split data into a training set and test set. Any failed 
+the data, and then writes the split data into a training set and test set. Any failed
 check stops the script with an error before any data is written, so a person can 
 review the problem.
 
@@ -25,9 +25,9 @@ import pandas as pd
 import pandera.pandas as pa
 from sklearn.model_selection import train_test_split
 
-# The (lowest, highest) believable value for each measurement. 
+# The (lowest, highest) believable value for each measurement.
 # They are the same for all the features since they share the same
-# units and measure similar flower characteristics. 
+# units and measure similar flower characteristics.
 VALUE_RANGES = {
     "sepal_length_cm": (0.01, 10),
     "sepal_width_cm": (0.01, 10),
@@ -41,7 +41,7 @@ COLUMN_NAMES = FEATURES + ["species"]
 RAW_SPECIES = ["Iris-setosa", "Iris-versicolor", "Iris-virginica"]
 # data set is documented as having no missing values
 MAX_MISSING = 0
-# data contains 1 duplicate; 
+# data contains 1 duplicate;
 # duplicate recordings are plausible given measurements to one decimal place
 MAX_DUPLICATES = 1
 # each class should have at least this proportion of rows
@@ -92,7 +92,7 @@ def main(raw_data, write_to, seed):
     if iris.shape[1] != len(COLUMN_NAMES):
         raise click.ClickException(
             f"Expected {len(COLUMN_NAMES)} columns, but found {iris.shape[1]}."
-        )    
+        )
     iris.columns = COLUMN_NAMES
 
     # check 3: no empty observations
@@ -204,7 +204,7 @@ def main(raw_data, write_to, seed):
             "Anomalous correlations between the species and these features:\n"
             + "\n".join(anomalous)
         )
-    
+
     # check 11: no anomalous correlations between features
     correlations = iris_train[FEATURES].corr().abs()
     anomalous = []
@@ -218,7 +218,7 @@ def main(raw_data, write_to, seed):
         raise click.ClickException(
             "Anomalous correlations between these features:\n" + "\n".join(anomalous)
         )
-        
+
     os.makedirs(write_to, exist_ok=True)
     iris.to_csv(os.path.join(write_to, "iris_clean.csv"), index=False)
     iris_train.to_csv(os.path.join(write_to, "iris_train.csv"), index=False)
