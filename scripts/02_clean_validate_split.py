@@ -12,7 +12,7 @@ The validation checks on this script are adapted from the template script from
 https://github.com/UBC-MDS/DSCI_522_project-template-breast-cancer-predictor/blob/2.0.0/scripts/validate_split_data.py
 
 Usage (from the root of the repository):
-    uv run python scripts/02_clean_split.py \
+    uv run python scripts/02_clean_validate_split.py \
         --raw-data data/raw/bezdekIris.data \
         --write-to data/processed \
         --seed 522
@@ -56,7 +56,7 @@ MAX_FEATURE_CORRELATION = 0.98
 @click.command()
 @click.option(
     "--raw-data",
-    type=click.Path(exists=True, dir_okay=False), # check path exists, should not be a folder
+    type=click.Path(exists=True, dir_okay=False), # check path exists & not folder
     required=True,
     help="Path to the raw data, e.g. data/raw/bezdekIris.data.",
 )
