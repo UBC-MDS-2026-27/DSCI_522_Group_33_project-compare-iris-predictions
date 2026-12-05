@@ -160,14 +160,19 @@ def main(raw_data, write_to, seed):
             f"(are columns swapped?): {', '.join(swapped)}"
         )
 
-    # remove the "Iris-" prefix to make figures and tables easier to read
-    iris["species"] = iris["species"].replace(
-        {
-            "Iris-setosa": "setosa",
-            "Iris-versicolor": "versicolor",
-            "Iris-virginica": "virginica",
-        }
+    # check 9: target follows the expected distribution
+    # (reindex, so a species with no rows at all has a share of 0)
+    species_shares = (
+        iris["species"].value_counts(normalize=True).reindex(RAW_SPECIES, fill_value=0)
     )
+    if species_shares.min() < MIN_CLASS_SHARE:
+        raise click.ClickException(
+            f"A species has less than {MIN_CLASS_SHARE:.0%} of the rows:\n"
+            f"{species_shares.to_string()}"
+        )
+
+    # remove the "Iris-" prefix to make figures and tables easier to read
+    iris["species"] = iris["species"].str.removeprefix("Iris-")
 
     iris_train, iris_test = train_test_split(
         iris, test_size=0.20, random_state=seed, stratify=iris["species"]
