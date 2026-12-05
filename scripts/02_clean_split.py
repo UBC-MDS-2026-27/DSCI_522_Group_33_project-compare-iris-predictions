@@ -1,8 +1,8 @@
 """Clean and validate the raw Iris data, then split it into train and test sets.
 
 This script reads the raw data, validates the data with 11 validation checks, cleans
-the data, and then writes the split data into a training set and test set. Any failed
-checks throws an error to be reviewed.
+the data, and then writes the split data into a training set and test set. Any failed 
+check stops the script with an error before any data is written, so a person can review the problem.
 
 The checks are numbered following the data validation checklist on:
 https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation.html#data-validation-checklist
@@ -17,7 +17,6 @@ Usage (from the root of the repository):
         --seed 522
 """
 
-from email import header
 import os
 
 import click
@@ -25,9 +24,9 @@ import pandas as pd
 import pandera.pandas as pa
 from sklearn.model_selection import train_test_split
 
- # The (lowest, highest) believable value for each measurement. 
- # They are the same for all the features since they share the same
- # units and measure similar flower characteristics. 
+# The (lowest, highest) believable value for each measurement. 
+# They are the same for all the features since they share the same
+# units and measure similar flower characteristics. 
 VALUE_RANGES = {
     "sepal_length_cm": (0.01, 10),
     "sepal_width_cm": (0.01, 10),
@@ -36,7 +35,7 @@ VALUE_RANGES = {
 }
 
 FEATURES = list(VALUE_RANGES)
-COLUMN_NAMES = ["species"] + FEATURES
+COLUMN_NAMES = FEATURES + ["species"]
 # the species names as they are written in the raw file
 RAW_SPECIES = ["Iris-setosa", "Iris-versicolor", "Iris-virginica"]
 
@@ -103,6 +102,62 @@ def main(raw_data, write_to, seed):
         raise click.ClickException(
             "Empty rows found at these row numbers: "
             + ", ".join(str(i + 1) for i in empty)
+        )
+
+    # check 4: missing values not beyond the threshold
+    missing_check = pa.Check(
+        lambda column: column.isna().mean() <= MAX_MISSING,
+        ignore_na=False, # otherwise pandera drops the missing values before counting
+        error=f"More than {MAX_MISSING:.0%} missing values found.",
+    )
+
+    schema = pa.DataFrameSchema(
+        {
+            # check 5: correct data types (float for measurements)
+            # check 7: no outlier or anomalous values
+            **{
+                feature: pa.Column(
+                    float, [missing_check, pa.Check.between(low, high)], nullable=True
+                )
+                for feature, (low, high) in VALUE_RANGES.items()
+            },
+            # check 5: correct data types (str for the species)
+            # check 8: correct category levels
+            "species": pa.Column(
+                str, [missing_check, pa.Check.isin(RAW_SPECIES)], nullable=True
+            ),
+        },
+        # check 6: no more duplicate observations than expected
+        checks=pa.Check(
+            lambda df: df.duplicated().sum() <= MAX_DUPLICATES,
+            error=f"More than {MAX_DUPLICATES} duplicate row(s) found.",
+        ),
+        # check 2: no columns are missing, extra or in the wrong order
+        strict=True,
+        ordered=True,
+    )
+
+    # lazy=True: run all the checks and report every failure, not only the first
+    try:
+        schema.validate(iris, lazy=True)
+    except pa.errors.SchemaErrors as e:
+        failures = e.failure_cases[["column", "check", "failure_case", "index"]]
+        raise click.ClickException(
+            f"The raw data failed validation:\n{failures.to_string(index=False)}"
+        )
+
+    # check 2: column names match the values
+    # A sepal or petal is always longer than it is wide in this data. If a
+    # width is not smaller than its length, the columns are probably swapped.
+    swapped = [
+        part
+        for part in ["sepal", "petal"]
+        if (iris[f"{part}_width_cm"] >= iris[f"{part}_length_cm"]).any()
+    ]
+    if swapped:
+        raise click.ClickException(
+            "Expected width < length, but not for these parts "
+            f"(are columns swapped?): {', '.join(swapped)}"
         )
 
     # remove the "Iris-" prefix to make figures and tables easier to read
