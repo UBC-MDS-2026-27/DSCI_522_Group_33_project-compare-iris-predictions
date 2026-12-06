@@ -42,14 +42,14 @@ so a file you change there changes on your computer too.
    you have an ssh key at `~/.ssh/id_ed25519.pub` and you ran `docker compose pull`.
 3. Check that Git knows who you are on your computer:
 
-   ``` bash
+   ```bash
    git config --global user.email
    ```
 
    It should print the email of your GitHub account.
    If it prints nothing, set your name and email:
 
-   ``` bash
+   ```bash
    git config --global user.name "Your Name"
    git config --global user.email "you@example.com"
    ```
@@ -64,43 +64,44 @@ so a file you change there changes on your computer too.
 
 1. In a terminal, in the root of this repository, start the container in the background:
 
-   ``` bash
+   ```bash
    docker compose up -d
    ```
 
    `docker compose ps` should list `analysis-env` as running.
+
 2. In Positron, open the Command Palette
    (`Cmd+Shift+P` on Mac, `Ctrl+Shift+P` on Windows).
 3. Type and run **Remote SSH: Show Remote Menu**, then pick **Connect to Host**.
 4. Type `root@localhost:2222` and press Enter. A new Positron window opens.
-   * If it asks for the platform of the remote host, pick **Linux**.
-   * If it asks whether you trust the host (a "fingerprint"), click **Continue**.
-   * The first time, Positron installs its server inside the container. This takes a few minutes.
+   - If it asks for the platform of the remote host, pick **Linux**.
+   - If it asks whether you trust the host (a "fingerprint"), click **Continue**.
+   - The first time, Positron installs its server inside the container. This takes a few minutes.
 5. **Open the project folder.**
    The bottom left corner now shows `SSH: localhost:2222`,
    but the Explorer says **No folder opened** and the terminal starts in `/root`,
    which has no project files. That is normal.
-   * Click **Open Folder** in the Explorer.
-   * Delete what is in the path box at the top of the window, type `/workspace`, and click "ok" (you may need to click "ok" a few times before this works).
-   * The window reloads, and the Explorer shows **WORKSPACE [SSH: LOCALHOST:2222]** with the project files.
+   - Click **Open Folder** in the Explorer.
+   - Delete what is in the path box at the top of the window, type `/workspace`, and click "ok" (you may need to click "ok" a few times before this works).
+   - The window reloads, and the Explorer shows **WORKSPACE [SSH: LOCALHOST:2222]** with the project files.
 6. **Pick the Python interpreter** (check this every time).
-   * Click the interpreter button at the top right of the window.
+   - Click the interpreter button at the top right of the window.
      The **Running Interpreter Sessions** menu only lists sessions that are already running
      (such as `/usr/bin/python3`, the container's system Python: not this one).
-   * Click **New Console Session...** and pick
+   - Click **New Console Session...** and pick
      **Python 3.14.x (uv: dsci-522-group-33)**,
      with the path `/opt/venv/bin/python`. This is the environment built from `uv.lock`.
-   * If it isn't in the list, run **Python: Select Interpreter** from the Command Palette,
+   - If it isn't in the list, run **Python: Select Interpreter** from the Command Palette,
      choose **Enter interpreter path...** and type `/opt/venv/bin/python`.
-   * Don't pick `/workspace/.venv`: that is an environment from your own computer,
+   - Don't pick `/workspace/.venv`: that is an environment from your own computer,
      and it doesn't run in the container.
-   * To check, run `import sys; print(sys.executable)` in the Console.
+   - To check, run `import sys; print(sys.executable)` in the Console.
      It should print `/opt/venv/bin/python`.
 7. Work as usual. The Terminal, the Console and the **Render** button all run inside the container.
 8. When you are done, close the Positron window,
    then stop and remove the container in a terminal on your computer:
 
-   ``` bash
+   ```bash
    docker compose down
    ```
 
@@ -109,22 +110,22 @@ so a file you change there changes on your computer too.
 <details>
 <summary><strong>If it doesn't connect</strong></summary>
 
-* **`~/.ssh/id_ed25519.pub` is a folder:** Docker made it because the key didn't exist yet.
+- **`~/.ssh/id_ed25519.pub` is a folder:** Docker made it because the key didn't exist yet.
   Run `docker compose down`, delete that folder, make the key
   (see the [README](README.md)), and start again.
-* **`~/.gitconfig` is a folder, or Git in the container doesn't know your name:**
+- **`~/.gitconfig` is a folder, or Git in the container doesn't know your name:**
   the same thing happened with your Git settings.
   Run `docker compose down`, delete that folder, set your name and email (see above), and start again.
-* **It asks for a password:** the container can't see your key.
+- **It asks for a password:** the container can't see your key.
   Check that your key is named `id_ed25519.pub`, or change the key path in `docker-compose.yml`.
-* **"Remote host identification has changed":** you are using a new image.
+- **"Remote host identification has changed":** you are using a new image.
   Run `ssh-keygen -R "[localhost]:2222"`, then connect again.
-* **GitHub asks you to sign in when you push from the container:**
+- **GitHub asks you to sign in when you push from the container:**
   sign in once in the browser window Positron opens. Positron remembers it.
-* **Linux laptops:** ssh refuses the key because the file belongs to you, not `root`.
+- **Linux laptops:** ssh refuses the key because the file belongs to you, not `root`.
   Remove the `#` from the `StrictModes no` line in the `Dockerfile` and push,
   so the workflow publishes a fixed image.
-* **Port 2222 is already in use:** change the first `2222` in `docker-compose.yml`
+- **Port 2222 is already in use:** change the first `2222` in `docker-compose.yml`
   to another number (e.g. `2223`), and connect to that port instead.
 
 More detail: [Working in a container over ssh with Positron](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/containers-ssh-positron.html).
@@ -133,7 +134,7 @@ More detail: [Working in a container over ssh with Positron](https://ubc-dsci.gi
 
 To re-run the analysis and render the report without opening the container:
 
-``` bash
+```bash
 docker compose run --rm analysis-env uv run quarto render analysis/predict-iris-classification.qmd
 ```
 
@@ -148,7 +149,7 @@ on your branch.
 When the workflow finishes,
 get that commit and download the new image:
 
-``` bash
+```bash
 git pull
 docker compose pull
 ```
@@ -160,7 +161,7 @@ Then merge the branch into `main` in a pull request.
 The report on GitHub Pages is a copy of the rendered report in `docs/index.html`.
 Each time you re-render the report, copy it there again, commit and push:
 
-``` bash
+```bash
 cp analysis/predict-iris-classification.html docs/index.html
 ```
 
@@ -179,6 +180,67 @@ cp analysis/predict-iris-classification.html docs/index.html
 - At least one other team member must review and approve the PR before it is merged.
   The reviewer, not the author, merges it.
 - New code should follow the PEP8 [style guide](https://peps.python.org/pep-0008/).
+
+### Contributing without write access (from a fork)
+
+If you are not a member of the team, you can't push branches to this repository.
+Instead, you work on your own copy of it (a _fork_) and open a pull request from there.
+
+1. **Open an issue first** (see [Prerequisites](#prerequisites)) so the team can agree on the change.
+2. **Fork the repository.** On the
+   [repository page](https://github.com/UBC-MDS-2026-27/DSCI_522_Group_33_project-compare-iris-predictions),
+   click **Fork**, then **Create fork**. This makes a copy under your GitHub account.
+3. **Clone your fork** (not this repository) and add this repository as `upstream`,
+   so you can get the team's latest changes:
+
+   ```bash
+   git clone https://github.com/<your-username>/DSCI_522_Group_33_project-compare-iris-predictions.git
+   cd DSCI_522_Group_33_project-compare-iris-predictions
+   git remote add upstream https://github.com/UBC-MDS-2026-27/DSCI_522_Group_33_project-compare-iris-predictions.git
+   ```
+
+4. **Make a branch from an up-to-date `main`:**
+
+   ```bash
+   git fetch upstream
+   git switch -c fix-readme-typo upstream/main
+   ```
+
+5. **Make your change and test it** in the container, as described in
+   [Working in the container](#working-in-the-container),
+   and render the report to check that the analysis still runs.
+6. **Commit and push the branch to your fork:**
+
+   ```bash
+   git add <changed files>
+   git commit -m "Fix typo in README"
+   git push -u origin fix-readme-typo
+   ```
+
+7. **Open a pull request.** On GitHub, your fork shows a **Compare & pull request** button.
+   Check that the base repository is `UBC-MDS-2026-27/DSCI_522_Group_33_project-compare-iris-predictions`
+   with base branch `main`, describe what changed and why, and link the issue (e.g., "Closes #12").
+8. **Respond to review.** A team member reviews your PR and may ask for changes.
+   Push more commits to the same branch of your fork, and the PR updates by itself.
+   A team member merges it once it is approved.
+
+If `main` changes while your PR is open, update your branch:
+
+```bash
+git fetch upstream
+git merge upstream/main
+git push
+```
+
+Notes:
+
+- For a small typo, you don't need to clone anything: click the pencil icon on the file on GitHub.
+  GitHub makes the fork and the branch for you, and offers to open the pull request.
+- **Adding or updating a package from a fork:** the workflow that builds and publishes the
+  Docker image needs the team's Docker Hub secrets, which your fork doesn't have,
+  so it won't publish an image from your fork (you can turn off Actions in your fork to skip the failed run). Commit the changed `pyproject.toml` and `uv.lock` as usual,
+  and say in the PR that the image needs rebuilding. A team member will publish the new image
+  and update `docker-compose.yml`.
 
 ### AI policy
 
