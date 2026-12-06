@@ -2258,7 +2258,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </header>
 
 
-<div id="68abf06f" class="cell" data-execution_count="1">
+<div id="06cb6d55" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="summary" class="level1">
@@ -2288,9 +2288,9 @@ Figure 1: The three iris species in the data set, with a petal and a sepal labe
 <h1>Methods</h1>
 <section id="data" class="level2">
 <h2 class="anchored" data-anchor-id="data">Data</h2>
-<p>For this project, we used the Iris data set (Fisher, 1936) from the University of California, Irvine (UCI) Machine Learning Repository. Each row describes one iris flower with five columns: four measurements in centimetres (sepal length, sepal width, petal length and petal width) and the flower’s species (<em>Iris setosa</em>, <em>Iris versicolor</em> or <em>Iris virginica</em>). The data contain 150 flowers, 50 of each species, and are shared under a Creative Commons Attribution 4.0 International (CC BY 4.0) license. The code below downloads the zipped data from the repository and saves it, along with its extracted files, to the <code>data/raw</code> folder.</p>
+<p>For this project, we used the Iris data set (Fisher, 1936) from the University of California, Irvine (UCI) Machine Learning Repository. Each row describes one iris flower with five columns: four measurements in centimetres (sepal length, sepal width, petal length and petal width) and the flower’s species (<em>Iris setosa</em>, <em>Iris versicolor</em> or <em>Iris virginica</em>). The data contain 150 flowers, 50 of each species, and are shared under a Creative Commons Attribution 4.0 International (CC BY 4.0) license. The download script <code>scripts/01_download_data.py</code> downloads the zipped data from the repository and saves it, along with its extracted files, to the <code>data/raw</code> folder.</p>
 <p>The archive contains two copies of the data. The file <code>iris.data</code> has two known errors, in the 35th and 38th flowers (Bezdek et al., 1999), and <code>bezdekIris.data</code> corrects them, so we used the corrected file. The file has no header row, so we named the columns when reading it in.</p>
-<div id="48240e24" class="cell" data-execution_count="2">
+<div id="e215f759" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>iris <span class="op">=</span> pd.read_csv(<span class="st">&quot;../data/processed/iris_clean.csv&quot;</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>iris.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
@@ -2377,7 +2377,7 @@ Figure 1: The three iris species in the data set, with a petal and a sepal labe
 <section id="exploratory-data-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="exploratory-data-analysis">Exploratory data analysis</h3>
 <p>In the training data, the three species have similar sepal widths but differ more clearly in sepal length, and they differ strongly in both petal length and petal width. Setosa has much smaller petals than the other two species, while versicolor and virginica overlap more.</p>
-<div id="7e2627be" class="cell" data-execution_count="3">
+<div id="b1178234" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>train_summary <span class="op">=</span> pd.read_csv(<span class="st">&quot;../results/tables/train_summary.csv&quot;</span>, index_col<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>train_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -2442,9 +2442,9 @@ Figure 1: The three iris species in the data set, with a petal and a sepal labe
 <figcaption>Figure 1: Sepal measurements (left) and petal measurements (right) of the flowers in the training data, coloured by species.</figcaption>
 </figure>
 </div>
-<p>The petal model performed better than the sepal model on this test split (Table 1). It correctly classified 29 of 30 flowers, compared with 23 of 30 for the sepal model. The confusion matrices show which species were misclassified (Tables 2 and 3).</p>
+<p>The petal model performed better than the sepal model on this test split (Table 2). It correctly classified 29 of 30 flowers, compared with 23 of 30 for the sepal model. The confusion matrices show which species were misclassified (Tables 3 and 4).</p>
 <p><strong>Table 2. Cross-validation and test accuracy by feature set</strong></p>
-<div id="a399ee34" class="cell" data-execution_count="4">
+<div id="ee962be8" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>results_df <span class="op">=</span> pd.read_csv(<span class="st">&quot;../results/tables/model_accuracy.csv&quot;</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>results_df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
@@ -2483,7 +2483,7 @@ Figure 1: The three iris species in the data set, with a petal and a sepal labe
 </div>
 </div>
 <p><strong>Table 3. Sepal model confusion matrix</strong></p>
-<div id="6ba51038" class="cell" data-execution_count="5">
+<div id="fc05d3d3" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sepal_confusion_matrix <span class="op">=</span> pd.read_csv(<span class="st">&quot;../results/tables/sepal_confusion_matrix.csv&quot;</span>, index_col<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>sepal_confusion_matrix</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
@@ -2525,7 +2525,7 @@ Figure 1: The three iris species in the data set, with a petal and a sepal labe
 </div>
 </div>
 <p><strong>Table 4. Petal model confusion matrix</strong></p>
-<div id="35dbb330" class="cell" data-execution_count="6">
+<div id="d1817360" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>petal_confusion_matrix <span class="op">=</span> pd.read_csv(<span class="st">&quot;../results/tables/petal_confusion_matrix.csv&quot;</span>, index_col<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>petal_confusion_matrix</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="6">

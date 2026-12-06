@@ -91,7 +91,7 @@ large the difference between them is.
 
 ## Data
 
-For this project, we used the Iris data set (Fisher, 1936) from the University of California, Irvine (UCI) Machine Learning Repository. Each row describes one iris flower with five columns: four measurements in centimetres (sepal length, sepal width, petal length and petal width) and the flower's species (*Iris setosa*, *Iris versicolor* or *Iris virginica*). The data contain 150 flowers, 50 of each species, and are shared under a Creative Commons Attribution 4.0 International (CC BY 4.0) license. The code below downloads the zipped data from the repository and saves it, along with its extracted files, to the `data/raw` folder.
+For this project, we used the Iris data set (Fisher, 1936) from the University of California, Irvine (UCI) Machine Learning Repository. Each row describes one iris flower with five columns: four measurements in centimetres (sepal length, sepal width, petal length and petal width) and the flower's species (*Iris setosa*, *Iris versicolor* or *Iris virginica*). The data contain 150 flowers, 50 of each species, and are shared under a Creative Commons Attribution 4.0 International (CC BY 4.0) license. The download script `scripts/01_download_data.py` downloads the zipped data from the repository and saves it, along with its extracted files, to the `data/raw` folder.
 
 
 The archive contains two copies of the data. The file `iris.data` has two known errors, in the 35th and 38th flowers (Bezdek et al., 1999), and `bezdekIris.data` corrects them, so we used the corrected file. The file has no header row, so we named the columns when reading it in.
@@ -141,7 +141,7 @@ In the petal plot, the three species form fairly distinct clusters, with setosa 
 
 ![Figure 1: Sepal measurements (left) and petal measurements (right) of the flowers in the training data, coloured by species.](../results/figures/species_scatter_plots.png)
 
-The petal model performed better than the sepal model on this test split (Table 1). It correctly classified 29 of 30 flowers, compared with 23 of 30 for the sepal model. The confusion matrices show which species were misclassified (Tables 2 and 3).
+The petal model performed better than the sepal model on this test split (Table 2). It correctly classified 29 of 30 flowers, compared with 23 of 30 for the sepal model. The confusion matrices show which species were misclassified (Tables 3 and 4).
 
 **Table 2. Cross-validation and test accuracy by feature set**
 
