@@ -23,42 +23,72 @@ We run the analysis in a Docker container, so everyone uses the same software an
 
 ### Setup
 
-First time running the project,
-install and launch [Docker](https://www.docker.com/get-started/),
-then clone this repository and move into it:
+The first time you run the project, install and launch [Docker](https://www.docker.com/get-started/), then clone this repository and move into it:
 
-``` bash
+```bash
 git clone https://github.com/UBC-MDS-2026-27/DSCI_522_Group_33_project-compare-iris-predictions.git
 cd DSCI_522_Group_33_project-compare-iris-predictions
 ```
 
-Run these commands from the root of the repository. Docker must be installed and running.
+Run all of the commands below from the root of the repository, and make sure Docker is running before you start. If you do not already have an SSH key on your computer, create one with the command below and press Enter at each prompt:
 
-1. If you do not already have an SSH key, create one on your computer:
+```bash
+ssh-keygen -t ed25519
+```
 
-   ```bash
-   ssh-keygen -t ed25519
-   ```
+Next, download the project image from Docker Hub:
 
-   Press Enter at each prompt.
+```bash
+docker compose pull
+```
 
-2. Download the project image:
+Each command in the next sections starts a one-off container from this image. The `--rm` option removes that container when the command finishes, and every output is saved in the repository folder on your computer.
 
-   ```bash
-   docker compose pull
-   ```
+### Run the analysis scripts
 
-3. Run the analysis and render the report:
+The analysis is split into four scripts in the `scripts/` folder. Run them in the order shown, because each script uses the files written by the script before it.
 
-   ```bash
-   docker compose run --rm analysis-env uv run quarto render analysis/predict-iris-classification.qmd
-   ```
+The first script downloads the zipped Iris data from the UCI Machine Learning Repository and extracts it into `data/raw/`:
 
-   The rendered report is written to `analysis/predict-iris-classification.html`.
+```bash
+docker compose run --rm analysis-env uv run python scripts/01_download_data.py --url https://archive.ics.uci.edu/static/public/53/iris.zip --write-to data/raw
+```
 
-The `--rm` option removes the one-off container when rendering finishes.
+The second script cleans and validates the raw data, then splits it into a training set and a test set. It uses a fixed random seed, so the split is the same every time. It writes `iris_clean.csv`, `iris_train.csv` and `iris_test.csv` to `data/processed/`:
 
-## Contributing 
+```bash
+docker compose run --rm analysis-env uv run python scripts/02_clean_validate_split.py --raw-data data/raw/bezdekIris.data --write-to data/processed --seed 522
+```
+
+The third script performs exploratory data analysis on the training set. It saves a scatter plot of the measurements by species to `results/figures/` and a summary table to `results/tables/`:
+
+```bash
+docker compose run --rm analysis-env uv run python scripts/03_eda.py --training-data data/processed/iris_train.csv --figure-to results/figures --table-to results/tables
+```
+
+The fourth script fits the petal and sepal logistic regression models on the training data and evaluates them on the test data. It saves the fitted models to `results/models/`, and the accuracy table and confusion matrices to `results/tables/`:
+
+```bash
+docker compose run --rm analysis-env uv run python scripts/04_fit_evaluate_models.py --training-data data/processed/iris_train.csv --test-data data/processed/iris_test.csv --model-to results/models --table-to results/tables
+```
+
+### Render the report
+
+The report reads the figures and tables that the scripts saved in `results/`, so render it only after all four scripts have finished:
+
+```bash
+docker compose run --rm analysis-env uv run quarto render analysis/predict-iris-classification.qmd
+```
+
+The rendered report is written to `analysis/predict-iris-classification.html`. To update the version published on GitHub Pages, copy it into the `docs/` folder:
+
+```bash
+cp analysis/predict-iris-classification.html docs/index.html
+```
+
+On Windows, run this command in Git Bash or PowerShell. In Command Prompt, use `copy analysis\predict-iris-classification.html docs\index.html` instead.
+
+## Contributing
 
 For instructions on changing the project, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
