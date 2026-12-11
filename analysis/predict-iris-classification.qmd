@@ -91,7 +91,7 @@ large the difference between them is.
 
 ## Data
 
-For this project, we used the Iris data set (Fisher, 1936) from the University of California, Irvine (UCI) Machine Learning Repository. Each row describes one iris flower with five columns: four measurements in centimetres (sepal length, sepal width, petal length and petal width) and the flower's species (*Iris setosa*, *Iris versicolor* or *Iris virginica*). The data contain 150 flowers, 50 of each species, and are shared under a Creative Commons Attribution 4.0 International (CC BY 4.0) license. The download script `scripts/01_download_data.py` downloads the zipped data from the repository and saves it, along with its extracted files, to the `data/raw` folder.
+For this project, we used the Iris data set (Fisher, 1988) from the University of California, Irvine (UCI) Machine Learning Repository. Each row describes one iris flower with five columns: four measurements in centimetres (sepal length, sepal width, petal length and petal width) and the flower's species (*Iris setosa*, *Iris versicolor* or *Iris virginica*). The data contain 150 flowers, 50 of each species, and are shared under a Creative Commons Attribution 4.0 International (CC BY 4.0) license. The download script `scripts/01_download_data.py` downloads the zipped data from the repository and saves it, along with its extracted files, to the `data/raw` folder.
 
 
 The archive contains two copies of the data. The file `iris.data` has two known errors, in the 35th and 38th flowers (Bezdek et al., 1999), and `bezdekIris.data` corrects them, so we used the corrected file. The file has no header row, so we named the columns when reading it in.
@@ -139,7 +139,7 @@ Table 1: Mean (standard deviation) of each measurement by species in the trainin
 
 In the petal plot, the three species form fairly distinct clusters, with setosa clearly separated and only a small overlap between versicolor and virginica. In the sepal plot, setosa is still distinct, but versicolor and virginica overlap substantially. This suggests the petal measurements may predict species better than the sepal measurements, which is what our models try to answer directly.
 
-![Figure 1: Sepal measurements (left) and petal measurements (right) of the flowers in the training data, coloured by species.](../results/figures/species_scatter_plots.png)
+![Figure 1: Sepal measurements (top) and petal measurements (bottom) of the flowers in the training data, coloured by species.](../results/figures/species_scatter_plots.png)
 
 The petal model performed better than the sepal model on this test split (Table 2). It correctly classified 29 of 30 flowers, compared with 23 of 30 for the sepal model. The confusion matrices show which species were misclassified (Tables 3 and 4).
 
@@ -166,14 +166,14 @@ petal_confusion_matrix
 
 # Discussion
 
-As we can see that, the petal model classify the Iris species more accurately than the sepal model. Since the petal model has 96.7 % 
-test accuracy which is better than 76.7% test accuracy for the sepal model. Also, the confusion matrix shows that both models classify 
-the Iris Setosa correctly. The petal model has only 1 incorrect prediction of Iris Virginica，while sepal model has 7 incorrect prediction
-of Iris Versicolour and Iris Virginica. Our result can enable scientists and even other people to know that in cases where measurement conditions are limited, and people 
-wants to quickly classify the types of iris, measuring petal is more useful than measuring sepal. Also, it can save time and costs 
-for researchers. Our finding meet what we expected to find, petal is more accurate than sepal. There are still many limitations in our research. Firstly, the dataset is quite small and only contains 150 Iris (50 for each of 3 Iris). 
-The small size of data may cause the model to be inaccurate for the other unknown Iris. Secondly, we could also try other model but not only 
-using Logistic Regression. If we try other model on the same data, we may have different results. Our finding may influence the steps and priorities that scientists choose for measurements before conducting experiments.
+As we can see, the petal model classifies the iris species more accurately than the sepal model: it has a test accuracy of 96.7%,
+compared with 76.7% for the sepal model. The confusion matrices also show that both models classify every *Iris setosa* correctly.
+The petal model makes only 1 incorrect prediction, for *Iris virginica*, while the sepal model makes 7 incorrect predictions,
+for *Iris versicolor* and *Iris virginica*. Our results show scientists, and anyone else, that when measurement conditions are limited
+and people want to classify irises quickly, measuring the petals is more useful than measuring the sepals. This can also save
+researchers time and money. Our findings match what we expected: petals predict the species more accurately than sepals. There are still several limitations to our research. First, the data set is quite small and contains only 150 irises (50 of each of the 3 species).
+With so little data, the model may be less accurate for new irises it has not seen. Second, we used only logistic regression;
+if we tried other models on the same data, we might get different results. Our finding may influence the steps and priorities that scientists choose for measurements before conducting experiments.
 There are some future questions this research could lead to. Is Logistic Regression the best predictive model? Can the accuracy be further improved by using another model? Besides petal and sepal, what other features can be used to classify Iris?
 
 # References
@@ -182,6 +182,8 @@ Anand. (2024, May 28). ML intro : Iris dataset. DEV Community. https://dev.to/ka
 
 Bezdek, J. C., Keller, J. M., Krishnapuram, R., Kuncheva, L. I., & Pal, N. R. (1999). Will the real iris data please stand up? IEEE Transactions on Fuzzy Systems, 7(3), 368-369. https://doi.org/10.1109/91.771092
 
-Fisher, R. (1936). Iris [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C56C76.
+Fisher, R. A. (1936). The use of multiple measurements in taxonomic problems. Annals of Eugenics, 7(2), 179–188. https://doi.org/10.1111/j.1469-1809.1936.tb02137.x
+
+Fisher, R. A. (1988). Iris [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C56C76
 
 Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, E. (2011). Scikit-learn: Machine learning in Python. Journal of Machine Learning Research, 12, 2825–2830.
