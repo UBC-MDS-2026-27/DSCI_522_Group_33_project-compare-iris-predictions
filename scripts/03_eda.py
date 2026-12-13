@@ -13,6 +13,11 @@ import altair as alt
 import click
 import pandas as pd
 
+import sys
+
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
+from src.summarize_by_species import summarize_by_species
+
 
 @click.command()
 @click.option(
@@ -48,16 +53,7 @@ def main(training_data, figure_to, table_to):
         "petal_width_cm": "Petal width (cm)",
     }
 
-    species_groups = iris_train.groupby("species")
-    means = species_groups.mean().map("{:.2f}".format)
-    sds = species_groups.std().map("{:.2f}".format)
-
-    train_summary = (
-        (means + " (" + sds + ")")
-        .rename(columns=measurement_labels)
-        .assign(**{"Number of flowers": species_groups.size()})
-        .rename_axis("Species")
-    )
+    train_summary = summarize_by_species(iris_train, labels=measurement_labels)
     train_summary.to_csv(os.path.join(table_to, "train_summary.csv"))
 
     # scatter plot of two measurements in the training data, coloured by species
