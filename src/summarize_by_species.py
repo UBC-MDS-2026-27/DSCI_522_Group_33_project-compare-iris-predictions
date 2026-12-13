@@ -31,4 +31,23 @@ def summarize_by_species(data, labels=None, group_col="species"):
     ValueError
         If group_col is not a column of data, or data is empty.
     """
-    pass
+    if not isinstance(data, pd.DataFrame):
+        raise TypeError("data must be a pandas DataFrame.")
+    if group_col not in data.columns:
+        raise ValueError(f"data must have a '{group_col}' column.")
+    if data.empty:
+        raise ValueError("data must not be empty.")
+    if labels is None:
+        labels = {}
+
+    groups = data.groupby(group_col)
+    means = groups.mean().map("{:.2f}".format)
+    sds = groups.std().map("{:.2f}".format)
+
+    summary = (
+        (means + " (" + sds + ")")
+        .rename(columns=labels)
+        .assign(**{"Number of flowers": groups.size()})
+        .rename_axis("Species")
+    )
+    return summary
