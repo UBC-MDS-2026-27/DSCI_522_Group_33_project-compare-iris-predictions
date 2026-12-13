@@ -1,6 +1,14 @@
 ---
 title: "Predicting Iris species from sepal and petal information"
-author: "Ramandeep Kaur, Peter Kim, Jiaqi Feng, Carine Ishimwe"
+author:
+  - name: Ramandeep Kaur
+    affiliation: Master of Data Science, University of British Columbia
+  - name: Peter Kim
+    affiliation: Master of Data Science, University of British Columbia
+  - name: Jiaqi Feng
+    affiliation: Master of Data Science, University of British Columbia
+  - name: Carine Ishimwe
+    affiliation: Master of Data Science, University of British Columbia
 date: "2026/11/20"
 jupyter: python3
 format:
