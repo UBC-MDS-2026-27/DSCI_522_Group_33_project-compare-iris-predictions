@@ -164,6 +164,41 @@ Each time you re-render the report, copy it there again, commit and push:
 cp analysis/predict-iris-classification.html docs/index.html
 ```
 
+### Contributing if you are not on the core team
+
+If you are not a member of the core team, you do not have write access
+to this repository, so you cannot push a branch to it directly.
+You can still contribute by working on your own copy (a "fork"):
+
+1. Click **Fork** at the top right of the repository page on GitHub.
+   This makes a copy of the repository under your own GitHub account.
+2. Clone your fork and make a new branch for your change:
+
+   ```bash
+   git clone git@github.com:<your-username>/DSCI_522_Group_33_project-compare-iris-predictions.git
+   cd DSCI_522_Group_33_project-compare-iris-predictions
+   git checkout -b fix-short-description
+   ```
+
+3. Make your change, commit it, and push the branch to your fork:
+
+   ```bash
+   git push -u origin fix-short-description
+   ```
+
+4. On GitHub, open a pull request from the branch in your fork into
+   `main` of this repository (click **compare across forks**), and
+   follow the pull request process below.
+5. A core team member will review your pull request, may ask for
+   changes, and will merge it once it is approved.
+
+To keep your fork up to date with this repository:
+
+```bash
+git remote add upstream git@github.com:UBC-MDS-2026-27/DSCI_522_Group_33_project-compare-iris-predictions.git
+git pull upstream main
+```
+
 ### Pull request process
 
 - Create a new Git branch for each pull request (PR), starting from an
