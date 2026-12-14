@@ -13,7 +13,7 @@ interests you in data science.]
 
 ## [Peter Kim](https://github.com/ptrjk0)
 
-[A few sentences in Peter's own words.]
+Coming out of undergrad, my capstone project involved empirically comparing neuroimaging methods for their effectiveness and validity. Through this project I quickly realized a solid technical foundation was essential for conducting responsible, informed research that could meaningfully contribute to furthering these methods. That realization has drawn me to data science as a discipline which aims to establish responsible and reproducible workflows involving data.
 
 ## [Jiaqi Feng](https://github.com/lsfe9)
 
