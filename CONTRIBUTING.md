@@ -131,10 +131,10 @@ More detail: [Working in a container over ssh with Positron](https://ubc-dsci.gi
 
 </details>
 
-To re-run the analysis and render the report without opening the container:
+To re-run the whole analysis and render the report without opening the container:
 
 ``` bash
-docker compose run --rm analysis-env uv run quarto render analysis/predict-iris-classification.qmd
+docker compose run --rm analysis-env make all
 ```
 
 ### Adding or updating a package
@@ -158,11 +158,8 @@ Then merge the branch into `main` in a pull request.
 ### Publishing the report
 
 The report on GitHub Pages is a copy of the rendered report in `docs/index.html`.
-Each time you re-render the report, copy it there again, commit and push:
-
-``` bash
-cp analysis/predict-iris-classification.html docs/index.html
-```
+`make all` renders the report and copies it there for you,
+so after running it, commit and push the updated `docs/index.html`.
 
 ### Contributing if you are not on the core team
 
@@ -206,9 +203,16 @@ git pull upstream main
 - Give the branch a short name that describes the work,
   for example `fix-readme-typo` or `add-eda-figure`.
 - Keep each branch small: one independent piece of work per branch.
-- Before opening the PR, render the report in the container
-  (`docker compose run --rm analysis-env uv run quarto render analysis/predict-iris-classification.qmd`)
-  to check that the analysis still runs from start to finish.
+- Before opening the PR, check that the whole analysis still runs from start to finish,
+  not only the report. Rendering the report by itself only reads the results that the
+  scripts made earlier, so it cannot show whether your change broke a script.
+  Delete everything the pipeline made, rebuild it, and run the tests:
+
+  ``` bash
+  docker compose run --rm analysis-env make clean
+  docker compose run --rm analysis-env make all
+  docker compose run --rm analysis-env uv run python -m pytest
+  ```
 - Open a PR into `main` and describe what changed and why.
   Link the related issue (e.g., "Closes #12").
 - At least one other team member must review and approve the PR before it is merged.
