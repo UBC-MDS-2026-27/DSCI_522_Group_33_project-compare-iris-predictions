@@ -1,0 +1,24 @@
+---
+title: "About"
+format: html
+---
+
+This project was made by four students in the Master of Data Science program
+at the University of British Columbia, for DSCI 522 (Data Science Workflows).
+
+## [Ramandeep Kaur](https://github.com/rksab)
+
+[A few sentences in your own words, for example your background and what
+interests you in data science.]
+
+## [Peter Kim](https://github.com/ptrjk0)
+
+[A few sentences in Peter's own words.]
+
+## [Jiaqi Feng](https://github.com/lsfe9)
+
+[A few sentences in Jiaqi's own words.]
+
+## [Carine Ishimwe](https://github.com/Carine-Ishimwe2025)
+
+[A few sentences in Carine's own words.]

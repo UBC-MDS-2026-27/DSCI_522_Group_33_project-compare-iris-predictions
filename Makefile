@@ -77,9 +77,17 @@ results/tables/c_values_tested.csv &: \
 		--table-to results/tables
 
 
-# 5. Render the report. It depends on the .qmd and on every file it reads or
-# shows, so it is rendered again whenever any of them changes.
-analysis/predict-iris-classification.html: analysis/predict-iris-classification.qmd \
+# 5. Build the project website into docs/, which GitHub Pages serves:
+# the homepage (README.md), the report in HTML and PDF, and the about page.
+# `quarto render` renders every page listed in _quarto.yml, and empties docs/
+# first, so no old pages are left over. The website depends on every page
+# and on every file the report reads or shows, so it is built again whenever
+# any of them changes. Commit and push docs/ after this step.
+publish: docs/index.html
+
+docs/index.html: _quarto.yml .nojekyll index.qmd README.md about.qmd \
+		analysis/predict-iris-classification.qmd \
+		analysis/references.bib \
 		analysis/img/iris_species.png \
 		data/processed/iris_clean.csv \
 		results/tables/train_summary.csv \
@@ -88,28 +96,21 @@ analysis/predict-iris-classification.html: analysis/predict-iris-classification.
 		results/tables/sepal_confusion_matrix.csv \
 		results/tables/petal_confusion_matrix.csv \
 		results/tables/c_values_tested.csv
-	uv run quarto render analysis/predict-iris-classification.qmd
+	uv run quarto render
 
 
-# 6. Publish the report: copy it to docs/index.html, which GitHub Pages serves.
-# .nojekyll tells GitHub Pages to serve the files as they are.
-# Commit and push docs/ after this step.
-publish: docs/index.html
-
-docs/index.html: analysis/predict-iris-classification.html
-	mkdir -p docs
-	cp analysis/predict-iris-classification.html docs/index.html
-	touch docs/.nojekyll
+# If the render fails partway, delete docs/index.html, so the next `make`
+# tries again instead of saying there is nothing to do.
+.DELETE_ON_ERROR:
 
 
-# Delete every file the pipeline made, so `make all` starts from scratch.
-# Keeps docs/ (GitHub Pages serves the report from it, and the next
-# `make all` replaces it) and the .gitkeep files that keep the empty
-# data folders in Git.
+# Delete every file the pipeline made, so `make all` starts from scratch:
+# the data, the results and the website in docs/. Keeps the .gitkeep files
+# that keep the empty data folders in Git.
 clean:
 	find data/raw data/processed -type f ! -name .gitkeep -delete
 	rm -rf results
-	rm -f analysis/predict-iris-classification.html
+	rm -rf docs
 
 
 # Run the tests in tests/. `python -m` lets Python find the src/ folder.

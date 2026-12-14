@@ -1,0 +1,128 @@
+[
+  {
+    "objectID": "analysis/predict-iris-classification.html",
+    "href": "analysis/predict-iris-classification.html",
+    "title": "Predicting Iris species from sepal and petal information",
+    "section": "",
+    "text": "Can the species of an iris flower be identified from its petals alone, or from its sepals alone? In this project we compared how well these two sets of measurements predict species. Using the Iris data set, which contains measurements of 150 flowers from three species, we trained two logistic regression models that were identical except for their features: one used only sepal length and width, and the other used only petal length and width. We compared the two models and found that on the test set, the petal model had an accuracy of 96.7%, the sepal model had an accuracy of 76.7%. Petal measurements separated the species much more clearly, while the sepal model often confused Iris versicolor with Iris virginica. Knowing which measurements carry the most information is useful in practice, because if one set is enough, researchers working in the field could measure fewer features per plant without losing accuracy. Our results have some limitations. The data set is small, and with only 30 flowers in the test set, a single misclassification changes the accuracy by about 3.3 percentage points. We also tested only one type of model and three species, so our findings may not hold for other models or other irises."
+  },
+  {
+    "objectID": "analysis/predict-iris-classification.html#data",
+    "href": "analysis/predict-iris-classification.html#data",
+    "title": "Predicting Iris species from sepal and petal information",
+    "section": "Data",
+    "text": "Data\nFor this project, we used the Iris data set (Fisher 1936a) from the University of California, Irvine (UCI) Machine Learning Repository. Each row describes one iris flower with five columns: four measurements in centimetres (sepal length, sepal width, petal length and petal width) and the flower’s species (Iris setosa, Iris versicolor or Iris virginica). The data contain 150 flowers, 50 of each species, and are shared under a Creative Commons Attribution 4.0 International (CC BY 4.0) license. The download script scripts/01_download_data.py downloads the zipped data from the repository and saves it, along with its extracted files, to the data/raw folder.\nThe archive contains two copies of the data. The file iris.data has two known errors, in the 35th and 38th flowers (Bezdek et al. 1999), and bezdekIris.data corrects them, so we used the corrected file. The file has no header row, so we named the columns when reading it in.\n\n\n\n\nTable 1: First five rows of the cleaned Iris data set.\n\n\n\n\n\n\n\n\n\n\nsepal_length_cm\nsepal_width_cm\npetal_length_cm\npetal_width_cm\nspecies\n\n\n\n\n0\n5.1\n3.5\n1.4\n0.2\nsetosa\n\n\n1\n4.9\n3.0\n1.4\n0.2\nsetosa\n\n\n2\n4.7\n3.2\n1.3\n0.2\nsetosa\n\n\n3\n4.6\n3.1\n1.5\n0.2\nsetosa\n\n\n4\n5.0\n3.6\n1.4\n0.2\nsetosa\n\n\n\n\n\n\n\n\n\n\n\nData cleaning\nWe confirmed that there were 150 rows, with 50 flowers of each species, and that the data contained no missing values. We then removed the “Iris-” prefix from the species names to make the figures and tables that follow easier to read, and saved the cleaned data to the data/processed folder.\n\n\nSplitting the data\nBefore any data exploration or preprocessing, we split the data, with 80% allocated to the training set and 20% to the test set. Because the data set is small, we wanted to give the models as much training data as possible. The split was stratified by species so that each set has the same species proportions, and a random seed was set for reproducibility. We then separated the features from the target, since scikit-learn takes them as separate inputs. Finally, because our analysis compares more than one model, we defined a feature group for each model to select from the same training and test sets. This means every model is trained on the same flowers and evaluated on the same flowers, which keeps the comparison fair."
+  },
+  {
+    "objectID": "analysis/predict-iris-classification.html#analysis",
+    "href": "analysis/predict-iris-classification.html#analysis",
+    "title": "Predicting Iris species from sepal and petal information",
+    "section": "Analysis",
+    "text": "Analysis\nLogistic regression, as implemented in scikit-learn (Pedregosa et al. 2011), was used to build two classification models, one using sepal measurements and one using petal measurements, to compare which group of measurements better predicts iris species. Together, the two models use all four measurements in the data set. Both models were fitted with identical preprocessing (standardizing the features) and the same hyperparameter tuning (the inverse regularization strength, C, chosen using 5-fold cross-validation on the training set): the sepal model uses sepal length and sepal width, and the petal model uses petal length and petal width. We tuned the inverse regularization strength, C, over 7 values (0.001, 0.01, 0.1, 1, 10, 100 and 1000), and chose the value with the highest 5-fold cross-validation accuracy on the training set. Keeping everything else identical allowed us to attribute any difference in performance to the feature group.\nAll four measurements are continuous and share the same units, but logistic regression’s regularization penalizes all coefficients equally, so we standardized each measurement to have a mean of 0 and a standard deviation of 1. The scaler is placed inside each model’s pipeline, so it is learned from the training data only, and within cross-validation from each fold’s training portion only. As a result, no information from the validation or test data leaks into it.\nFor our evaluation metric, we used accuracy, which represents the proportion of flowers whose species is predicted correctly. Because the three species are equally represented in the data, accuracy is a fair and easily interpretable metric. All models were evaluated with the same metric, the same cross-validation folds and the same test set, so they can be compared directly.\nWe then applied the same tuning procedure to the sepal measurements and to the petal measurements, giving one tuned model per feature group. Tuning results and test set performance are reported in the Results & Discussion section."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Iris Species Classification Model",
+    "section": "",
+    "text": "DSCI 522: Comparing Iris predictions\n\n\n\nRamandeep Kaur\nPeter Kim\nJiaqi Feng\nCarine Ishimwe\n\n\n\n\nWe analyse the Iris dataset from the UCI Machine Learning Repository to answer the question: “Are sepal measurements or petal measurements better for predicting the species of an iris flower?” We compare two logistic regression models: one uses petal length and width, and the other uses sepal length and width. For a fair comparison, both models use the same training and test sets. We compare their accuracy and confusion matrices and find that the petal model predicts species more accurately than the sepal model (96.7% vs 76.7% test accuracy). This suggests that researchers who are short on time in the field could measure petals alone and still identify iris species reliably, although our data set is small and we tested only one type of model.\n\n\n\nThe project’s website is at https://ubc-mds-2026-27.github.io/DSCI_522_Group_33_project-compare-iris-predictions/. It has this README as its homepage, the analysis report and an about page for the team.\nRead the report as a web page or as a PDF.\n\n\n\nWe run the analysis in a Docker container, so everyone uses the same software and package versions. The image is published on Docker Hub at https://hub.docker.com/r/lsfe79/dsci_522_group_33_project-compare-iris-predictions.\n\n\nThe first time you run the project, install and launch Docker, then clone this repository and move into it:\ngit clone https://github.com/UBC-MDS-2026-27/DSCI_522_Group_33_project-compare-iris-predictions.git\ncd DSCI_522_Group_33_project-compare-iris-predictions\nRun all of the commands below from the root of the repository, and make sure Docker is running before you start.\nYou do not need an SSH key to run the analysis: the key is only used to connect an editor such as Positron to the container over SSH, for development (see CONTRIBUTING.md). However, docker-compose.yml mounts the key file ~/.ssh/id_ed25519.pub into the container, and if that file does not exist, Docker creates an empty folder with that name in its place. To avoid this, if you do not already have an SSH key at ~/.ssh/id_ed25519.pub, create one with the command below and press Enter at each prompt:\nssh-keygen -t ed25519\nNext, download the project image from Docker Hub:\ndocker compose pull\nEach command in the next sections starts a one-off container from this image. The --rm option removes that container when the command finishes, and every output is saved in the repository folder on your computer.\n\n\n\nEvery step of the analysis is listed in the Makefile, so you can run the full pipeline inside the container with a single command:\ndocker compose run --rm analysis-env make all\nThe pipeline runs the four scripts in scripts/ in order. It downloads the Iris data from the UCI Machine Learning Repository, which needs an internet connection. It then cleans, validates and splits the data, creates the exploratory figure and summary table, and trains and evaluates the petal and sepal models. Once the results are ready, it builds the project website into the docs/ folder, where GitHub Pages publishes it: the homepage (this README), the report in HTML and PDF (docs/analysis/predict-iris-classification.html and .pdf) and the about page. After running it, commit and push docs/ to update the website.\nMake keeps track of which outputs are already up to date. When you run make all again, it only repeats the steps affected by a changed script or input file, and does nothing if nothing has changed. Each rule in the Makefile has a comment describing what it does.\n\n\n\nTo remove all of the outputs the pipeline created, including the downloaded data, the processed data, the results and the website in docs/, run:\ndocker compose run --rm analysis-env make clean\nAfter this, make all rebuilds everything from the beginning, including the website. Because make clean also deletes docs/, run make all again before you commit, so the website on GitHub Pages is not removed.\n\n\n\nThe scripts use functions from the src/ folder, and each of these functions has its own pytest tests in the tests/ folder. To run all of the tests inside the container, run:\ndocker compose run --rm analysis-env uv run python -m pytest\n\n\n\n\nFor instructions on changing the project, see CONTRIBUTING.md.\n\n\n\nThe project environment runs in the Docker image configured by Dockerfile and docker-compose.yml. Python package versions are recorded in pyproject.toml and uv.lock.\n\n\n\nThe project code is licensed under the MIT License.\nThe analysis report is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0) License.\nThe Iris dataset is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) License.\nSee LICENSE.md for details.\n\n\n\nWe used Claude and ChatGPT to debug code errors and to proofread for grammar and typos before team members reviewed the code. For the Methods section of our report, we used Anthropic Claude Opus 5.5 to help create placeholders and TODOs to structure the section, which were subsequently filled in by the authors. All AI-generated content was reviewed and edited by the authors so that no placeholders or TODO statements were left in the final report.\nNo system files or CLAUDE.md files were used.\n\n\n\nhttps://github.com/UBC-MDS-2026-27/DSCI_522_Group_33_project-compare-iris-predictions"
+  },
+  {
+    "objectID": "index.html#authors",
+    "href": "index.html#authors",
+    "title": "Iris Species Classification Model",
+    "section": "",
+    "text": "Ramandeep Kaur\nPeter Kim\nJiaqi Feng\nCarine Ishimwe"
+  },
+  {
+    "objectID": "index.html#summary",
+    "href": "index.html#summary",
+    "title": "Iris Species Classification Model",
+    "section": "",
+    "text": "We analyse the Iris dataset from the UCI Machine Learning Repository to answer the question: “Are sepal measurements or petal measurements better for predicting the species of an iris flower?” We compare two logistic regression models: one uses petal length and width, and the other uses sepal length and width. For a fair comparison, both models use the same training and test sets. We compare their accuracy and confusion matrices and find that the petal model predicts species more accurately than the sepal model (96.7% vs 76.7% test accuracy). This suggests that researchers who are short on time in the field could measure petals alone and still identify iris species reliably, although our data set is small and we tested only one type of model."
+  },
+  {
+    "objectID": "index.html#project-website-and-report",
+    "href": "index.html#project-website-and-report",
+    "title": "Iris Species Classification Model",
+    "section": "",
+    "text": "The project’s website is at https://ubc-mds-2026-27.github.io/DSCI_522_Group_33_project-compare-iris-predictions/. It has this README as its homepage, the analysis report and an about page for the team.\nRead the report as a web page or as a PDF."
+  },
+  {
+    "objectID": "index.html#how-to-run-the-analysis",
+    "href": "index.html#how-to-run-the-analysis",
+    "title": "Iris Species Classification Model",
+    "section": "",
+    "text": "We run the analysis in a Docker container, so everyone uses the same software and package versions. The image is published on Docker Hub at https://hub.docker.com/r/lsfe79/dsci_522_group_33_project-compare-iris-predictions.\n\n\nThe first time you run the project, install and launch Docker, then clone this repository and move into it:\ngit clone https://github.com/UBC-MDS-2026-27/DSCI_522_Group_33_project-compare-iris-predictions.git\ncd DSCI_522_Group_33_project-compare-iris-predictions\nRun all of the commands below from the root of the repository, and make sure Docker is running before you start.\nYou do not need an SSH key to run the analysis: the key is only used to connect an editor such as Positron to the container over SSH, for development (see CONTRIBUTING.md). However, docker-compose.yml mounts the key file ~/.ssh/id_ed25519.pub into the container, and if that file does not exist, Docker creates an empty folder with that name in its place. To avoid this, if you do not already have an SSH key at ~/.ssh/id_ed25519.pub, create one with the command below and press Enter at each prompt:\nssh-keygen -t ed25519\nNext, download the project image from Docker Hub:\ndocker compose pull\nEach command in the next sections starts a one-off container from this image. The --rm option removes that container when the command finishes, and every output is saved in the repository folder on your computer.\n\n\n\nEvery step of the analysis is listed in the Makefile, so you can run the full pipeline inside the container with a single command:\ndocker compose run --rm analysis-env make all\nThe pipeline runs the four scripts in scripts/ in order. It downloads the Iris data from the UCI Machine Learning Repository, which needs an internet connection. It then cleans, validates and splits the data, creates the exploratory figure and summary table, and trains and evaluates the petal and sepal models. Once the results are ready, it builds the project website into the docs/ folder, where GitHub Pages publishes it: the homepage (this README), the report in HTML and PDF (docs/analysis/predict-iris-classification.html and .pdf) and the about page. After running it, commit and push docs/ to update the website.\nMake keeps track of which outputs are already up to date. When you run make all again, it only repeats the steps affected by a changed script or input file, and does nothing if nothing has changed. Each rule in the Makefile has a comment describing what it does.\n\n\n\nTo remove all of the outputs the pipeline created, including the downloaded data, the processed data, the results and the website in docs/, run:\ndocker compose run --rm analysis-env make clean\nAfter this, make all rebuilds everything from the beginning, including the website. Because make clean also deletes docs/, run make all again before you commit, so the website on GitHub Pages is not removed.\n\n\n\nThe scripts use functions from the src/ folder, and each of these functions has its own pytest tests in the tests/ folder. To run all of the tests inside the container, run:\ndocker compose run --rm analysis-env uv run python -m pytest"
+  },
+  {
+    "objectID": "index.html#contributing",
+    "href": "index.html#contributing",
+    "title": "Iris Species Classification Model",
+    "section": "",
+    "text": "For instructions on changing the project, see CONTRIBUTING.md."
+  },
+  {
+    "objectID": "index.html#dependencies",
+    "href": "index.html#dependencies",
+    "title": "Iris Species Classification Model",
+    "section": "",
+    "text": "The project environment runs in the Docker image configured by Dockerfile and docker-compose.yml. Python package versions are recorded in pyproject.toml and uv.lock."
+  },
+  {
+    "objectID": "index.html#licenses",
+    "href": "index.html#licenses",
+    "title": "Iris Species Classification Model",
+    "section": "",
+    "text": "The project code is licensed under the MIT License.\nThe analysis report is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0) License.\nThe Iris dataset is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) License.\nSee LICENSE.md for details."
+  },
+  {
+    "objectID": "index.html#ai-use-statement",
+    "href": "index.html#ai-use-statement",
+    "title": "Iris Species Classification Model",
+    "section": "",
+    "text": "We used Claude and ChatGPT to debug code errors and to proofread for grammar and typos before team members reviewed the code. For the Methods section of our report, we used Anthropic Claude Opus 5.5 to help create placeholders and TODOs to structure the section, which were subsequently filled in by the authors. All AI-generated content was reviewed and edited by the authors so that no placeholders or TODO statements were left in the final report.\nNo system files or CLAUDE.md files were used."
+  },
+  {
+    "objectID": "index.html#github-url",
+    "href": "index.html#github-url",
+    "title": "Iris Species Classification Model",
+    "section": "",
+    "text": "https://github.com/UBC-MDS-2026-27/DSCI_522_Group_33_project-compare-iris-predictions"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "This project was made by four students in the Master of Data Science program at the University of British Columbia, for DSCI 522 (Data Science Workflows)."
+  },
+  {
+    "objectID": "about.html#ramandeep-kaur",
+    "href": "about.html#ramandeep-kaur",
+    "title": "About",
+    "section": "Ramandeep Kaur",
+    "text": "Ramandeep Kaur\n[A few sentences in your own words, for example your background and what interests you in data science.]"
+  },
+  {
+    "objectID": "about.html#peter-kim",
+    "href": "about.html#peter-kim",
+    "title": "About",
+    "section": "Peter Kim",
+    "text": "Peter Kim\n[A few sentences in Peter’s own words.]"
+  },
+  {
+    "objectID": "about.html#jiaqi-feng",
+    "href": "about.html#jiaqi-feng",
+    "title": "About",
+    "section": "Jiaqi Feng",
+    "text": "Jiaqi Feng\n[A few sentences in Jiaqi’s own words.]"
+  },
+  {
+    "objectID": "about.html#carine-ishimwe",
+    "href": "about.html#carine-ishimwe",
+    "title": "About",
+    "section": "Carine Ishimwe",
+    "text": "Carine Ishimwe\n[A few sentences in Carine’s own words.]"
+  }
+]

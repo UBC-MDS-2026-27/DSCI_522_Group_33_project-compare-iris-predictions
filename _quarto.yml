@@ -1,0 +1,28 @@
+project:
+  type: website
+  # render the website into docs/, which GitHub Pages serves
+  output-dir: docs
+  # only these pages are part of the website; this keeps files like
+  # CONTRIBUTING.md and CHANGELOG.md out of it
+  render:
+    - index.qmd
+    - about.qmd
+    - analysis/predict-iris-classification.qmd
+
+website:
+  title: "Predicting Iris species from sepal and petal information"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: analysis/predict-iris-classification.qmd
+        text: Report
+      - href: about.qmd
+        text: About
+    right:
+      - icon: github
+        href: https://github.com/UBC-MDS-2026-27/DSCI_522_Group_33_project-compare-iris-predictions
+        aria-label: GitHub repository
+
+# The report keeps its own format settings (table of contents, embedded
+# resources, hidden code) in the YAML header of its .qmd file.
