@@ -7,10 +7,12 @@ Usage (from the root of the repository):
 """
 
 import os
-import zipfile
+import sys
 
 import click
-import requests
+
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
+from src.download_and_extract_zip import download_and_extract_zip
 
 
 @click.command()
@@ -22,17 +24,7 @@ import requests
     help="Folder to save the zip and its extracted files, e.g. data/raw.",
 )
 def main(url, write_to):
-    os.makedirs(write_to, exist_ok=True)
-
-    request = requests.get(url)
-    request.raise_for_status()  # stop with an error if the download failed
-
-    zip_path = os.path.join(write_to, "iris.zip")
-    with open(zip_path, "wb") as f:
-        f.write(request.content)
-
-    with zipfile.ZipFile(zip_path, "r") as zip_ref:
-        zip_ref.extractall(write_to)
+    download_and_extract_zip(url, write_to)
 
 
 if __name__ == "__main__":
