@@ -30,7 +30,9 @@ git clone https://github.com/UBC-MDS-2026-27/DSCI_522_Group_33_project-compare-i
 cd DSCI_522_Group_33_project-compare-iris-predictions
 ```
 
-Run all of the commands below from the root of the repository, and make sure Docker is running before you start. If you do not already have an SSH key on your computer, create one with the command below and press Enter at each prompt:
+Run all of the commands below from the root of the repository, and make sure Docker is running before you start.
+
+You do not need an SSH key to run the analysis: the key is only used to connect an editor such as Positron to the container over SSH, for development (see [CONTRIBUTING.md](CONTRIBUTING.md)). However, `docker-compose.yml` mounts the key file `~/.ssh/id_ed25519.pub` into the container, and if that file does not exist, Docker creates an empty folder with that name in its place. To avoid this, if you do not already have an SSH key at `~/.ssh/id_ed25519.pub`, create one with the command below and press Enter at each prompt:
 
 ```bash
 ssh-keygen -t ed25519
