@@ -102,7 +102,7 @@
     "href": "about.html#ramandeep-kaur",
     "title": "About",
     "section": "Ramandeep Kaur",
-    "text": "Ramandeep Kaur\n[A few sentences in your own words, for example your background and what interests you in data science.]"
+    "text": "Ramandeep Kaur\nI like data science because it lets us test ideas against evidence instead of trusting patterns blindly. A correlation can look convincing (like Taylor Swift concerts “causing” something) without meaning anything. That’s why I’m drawn to causal and Bayesian inference, especially for clinical AI, where getting the why right affects real patients."
   },
   {
     "objectID": "about.html#peter-kim",
