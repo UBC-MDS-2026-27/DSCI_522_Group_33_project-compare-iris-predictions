@@ -192,20 +192,15 @@ def main(raw_data, write_to, seed):
             f"These features have only one value: {', '.join(constant)}"
         )
 
-    # check 10: no anomalous correlations between target and features
-    # The species is not a number, so we check each species against the rest
-    # (1 for this species, 0 for the others).
-    anomalous = []
-    for species in iris_train["species"].unique():
-        is_species = (iris_train["species"] == species).astype(int)
-        correlations = iris_train[FEATURES].corrwith(is_species).abs()
-        for feature, value in correlations.items():
-            if value > MAX_TARGET_CORRELATION:
-                anomalous.append(f"{feature} and {species}: {value:.3f}")
-    if anomalous:
+        # check 10: no anomalous correlations between target and features
+    # (each species is compared against the rest; see find_target_correlations)
+    anomalous = find_target_correlations(
+        iris_train[FEATURES], iris_train["species"], MAX_TARGET_CORRELATION
+    )
+    if not anomalous.empty:
         raise click.ClickException(
             "Anomalous correlations between the species and these features:\n"
-            + "\n".join(anomalous)
+            + anomalous.to_string(index=False)
         )
 
     # check 11: no anomalous correlations between features
