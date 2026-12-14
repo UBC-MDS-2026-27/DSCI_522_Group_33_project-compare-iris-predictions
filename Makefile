@@ -38,8 +38,10 @@ data/raw/bezdekIris.data: scripts/01_download_data.py src/download_and_extract_z
 
 # 2. Validate and clean the raw data, then split it into training and test
 # sets with a fixed seed, so the split is the same every time.
+# Reruns if the data, the script or the function it uses changes.
 data/processed/iris_clean.csv data/processed/iris_train.csv data/processed/iris_test.csv &: \
-		data/raw/bezdekIris.data scripts/02_clean_validate_split.py
+		data/raw/bezdekIris.data scripts/02_clean_validate_split.py \
+		src/find_target_correlations.py
 	uv run python scripts/02_clean_validate_split.py \
 		--raw-data data/raw/bezdekIris.data \
 		--write-to data/processed \
@@ -48,8 +50,10 @@ data/processed/iris_clean.csv data/processed/iris_train.csv data/processed/iris_
 
 # 3. Exploratory data analysis on the training set: the scatter plots of
 # the measurements by species, and the summary table by species.
+# Reruns if the data, the script or the function it uses changes.
 results/figures/species_scatter_plots.png results/tables/train_summary.csv &: \
-		data/processed/iris_train.csv scripts/03_eda.py
+		data/processed/iris_train.csv scripts/03_eda.py \
+		src/summarize_by_species.py
 	uv run python scripts/03_eda.py \
 		--training-data data/processed/iris_train.csv \
 		--figure-to results/figures \
@@ -57,12 +61,15 @@ results/figures/species_scatter_plots.png results/tables/train_summary.csv &: \
 
 
 # 4. Tune and fit the petal and sepal models on the training set, evaluate
-# them on the test set, and save the models, accuracies and confusion matrices.
+# them on the test set, and save the models, accuracies, confusion matrices
+# and the C values tried (the report lists them in its Methods section).
+# Reruns if the data, the script or the function it uses changes.
 results/models/sepal_model.pickle results/models/petal_model.pickle \
 results/tables/model_accuracy.csv \
-results/tables/sepal_confusion_matrix.csv results/tables/petal_confusion_matrix.csv &: \
+results/tables/sepal_confusion_matrix.csv results/tables/petal_confusion_matrix.csv \
+results/tables/c_values_tested.csv &: \
 		data/processed/iris_train.csv data/processed/iris_test.csv \
-		scripts/04_fit_evaluate_models.py
+		scripts/04_fit_evaluate_models.py src/fit_evaluate_models.py
 	uv run python scripts/04_fit_evaluate_models.py \
 		--training-data data/processed/iris_train.csv \
 		--test-data data/processed/iris_test.csv \
@@ -79,7 +86,8 @@ analysis/predict-iris-classification.html: analysis/predict-iris-classification.
 		results/figures/species_scatter_plots.png \
 		results/tables/model_accuracy.csv \
 		results/tables/sepal_confusion_matrix.csv \
-		results/tables/petal_confusion_matrix.csv
+		results/tables/petal_confusion_matrix.csv \
+		results/tables/c_values_tested.csv
 	uv run quarto render analysis/predict-iris-classification.qmd
 
 

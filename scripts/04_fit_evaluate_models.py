@@ -10,15 +10,17 @@ Usage (from the root of the repository):
 
 import os
 import pickle
+import sys
 
 import click
 import pandas as pd
 from sklearn.compose import make_column_transformer
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix
-from sklearn.model_selection import GridSearchCV
-from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+
+# let Python find the src folder, one level up from this script
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
+from src.fit_evaluate_models import fit_species_model
 
 
 @click.command()
@@ -76,19 +78,18 @@ def main(training_data, test_data, model_to, table_to):
 
     # define search space for tuning C, and specify cross-validation fold count
     param_grid = {"logisticregression__C": [0.001, 0.01, 0.1, 1, 10, 100, 1000]}
+
+    # save the C values tried, so the report can list them in its Methods section
+    pd.DataFrame({"C": param_grid["logisticregression__C"]}).to_csv(
+        os.path.join(table_to, "c_values_tested.csv"), index=False)
+
     cv_folds = 5  # the folds are not shuffled, so no seed is needed
 
-    # function to tune and fit the model, given a feature group's preprocessor
-    def fit_species_model(preprocessor):
-        """Tune and fit a logistic regression using the given preprocessor."""
-        pipeline = make_pipeline(preprocessor, LogisticRegression(max_iter=1000))
-        search = GridSearchCV(pipeline, param_grid, cv=cv_folds, scoring="accuracy")
-        search.fit(X_train, y_train)
-        return search
+    # function to tune and fit the model, given a feature group's preprocessor move to src/fit_evaluate_models.py
 
     # fit one tuned model per feature group
-    sepal_model = fit_species_model(sepal_preprocessor)
-    petal_model = fit_species_model(petal_preprocessor)
+    sepal_model = fit_species_model(sepal_preprocessor, X_train, y_train, param_grid, cv_folds)
+    petal_model = fit_species_model(petal_preprocessor, X_train, y_train, param_grid, cv_folds)
 
     with open(os.path.join(model_to, "sepal_model.pickle"), "wb") as f:
         pickle.dump(sepal_model.best_estimator_, f)

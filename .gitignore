@@ -14,3 +14,13 @@
 
 # Python cache files
 __pycache__/
+
+# Files made by the analysis: `make all` makes them again.
+# (docs/ is not ignored: GitHub Pages serves the report from it.)
+# Keep the .gitkeep files, so the empty data folders stay in Git.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+results/
+analysis/*.html

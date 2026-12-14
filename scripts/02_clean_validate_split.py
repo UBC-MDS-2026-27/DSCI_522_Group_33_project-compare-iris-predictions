@@ -1,6 +1,6 @@
 """Clean and validate the raw Iris data, then split it into train and test sets.
 
-This script reads the raw data, validates the data with 11 validation checks, cleans
+This script reads the raw data, validates the data with 12 validation checks, cleans
 the data, and then writes the split data into a training set and test set. Any failed
 check stops the script with an error before any data is written, so a person can 
 review the problem.
@@ -19,6 +19,9 @@ Usage (from the root of the repository):
 """
 
 import os
+import sys
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
+from src.find_target_correlations import find_target_correlations
 
 import click
 import pandas as pd
@@ -39,6 +42,8 @@ FEATURES = list(VALUE_RANGES)
 COLUMN_NAMES = FEATURES + ["species"]
 # the species names as they are written in the raw file
 RAW_SPECIES = ["Iris-setosa", "Iris-versicolor", "Iris-virginica"]
+# the documented size of the Iris data set: 50 flowers of each of 3 species
+EXPECTED_ROWS = 150
 # data set is documented as having no missing values
 MAX_MISSING = 0
 # data contains 1 duplicate;
@@ -102,6 +107,13 @@ def main(raw_data, write_to, seed):
         raise click.ClickException(
             "Empty rows found at these row numbers: "
             + ", ".join(str(i + 1) for i in empty)
+        )
+
+    # (check 12): correct number of observations - catches rows lost evenly across species,
+    # which check 9 (species shares) would not notice
+    if len(iris) != EXPECTED_ROWS:
+        raise click.ClickException(
+            f"Expected {EXPECTED_ROWS} rows, but found {len(iris)}."
         )
 
     # check 4: missing values not beyond the threshold
@@ -189,20 +201,15 @@ def main(raw_data, write_to, seed):
             f"These features have only one value: {', '.join(constant)}"
         )
 
-    # check 10: no anomalous correlations between target and features
-    # The species is not a number, so we check each species against the rest
-    # (1 for this species, 0 for the others).
-    anomalous = []
-    for species in iris_train["species"].unique():
-        is_species = (iris_train["species"] == species).astype(int)
-        correlations = iris_train[FEATURES].corrwith(is_species).abs()
-        for feature, value in correlations.items():
-            if value > MAX_TARGET_CORRELATION:
-                anomalous.append(f"{feature} and {species}: {value:.3f}")
-    if anomalous:
+        # check 10: no anomalous correlations between target and features
+    # (each species is compared against the rest; see find_target_correlations)
+    anomalous = find_target_correlations(
+        iris_train[FEATURES], iris_train["species"], MAX_TARGET_CORRELATION
+    )
+    if not anomalous.empty:
         raise click.ClickException(
             "Anomalous correlations between the species and these features:\n"
-            + "\n".join(anomalous)
+            + anomalous.to_string(index=False)
         )
 
     # check 11: no anomalous correlations between features
