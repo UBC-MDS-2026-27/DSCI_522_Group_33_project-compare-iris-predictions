@@ -8,8 +8,7 @@ at the University of British Columbia, for DSCI 522 (Data Science Workflows).
 
 ## [Ramandeep Kaur](https://github.com/rksab)
 
-[A few sentences in your own words, for example your background and what
-interests you in data science.]
+I like data science because it lets us test ideas against evidence instead of trusting patterns blindly. A correlation can look convincing (like Taylor Swift concerts "causing" something) without meaning anything. That's why I'm drawn to causal and Bayesian inference, especially for clinical AI, where getting the why right affects real patients.
 
 ## [Peter Kim](https://github.com/ptrjk0)
 
