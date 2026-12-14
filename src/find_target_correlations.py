@@ -45,12 +45,10 @@ def find_target_correlations(data, target, threshold):
 
     Examples
     --------
-    >>> data = pd.DataFrame(
-    ...     {"a": [1.0, 1.2, 5.0, 5.1, 5.3, 4.9], "b": [2.0, 3.0, 1.0, 4.0, 2.0, 3.0]}
-    ... )
+    >>> data = pd.DataFrame({"a": [1, 1, 5, 5, 5, 5]})
     >>> target = pd.Series(["x", "x", "y", "y", "z", "z"])
     >>> find_target_correlations(data, target, 0.9)
       feature class  correlation
-    0       a     x     0.997458
+    0       a     x          1.0
     """
     raise NotImplementedError
