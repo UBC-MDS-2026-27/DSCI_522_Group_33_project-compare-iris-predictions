@@ -61,12 +61,12 @@ measurements of `{python} n_flowers` flowers from three species, we trained two 
 regression models that were identical except for their features: one used only
 sepal length and width, and the other used only petal length and width. We
 compared the two models and found that on the test set, the petal model had 
-an accuracy of `{python} f"{petal_accuracy:.1%}"`, the sepal model had an accuracy of 76.7%. Petal 
+an accuracy of `{python} f"{petal_accuracy:.1%}"`, the sepal model had an accuracy of `{python} f"{sepal_accuracy:.1%}"`. Petal 
 measurements separated the species much more clearly, while the sepal model 
 often confused *Iris versicolor* with *Iris virginica*. Knowing which measurements 
 carry the most information is useful in practice, because if one set is enough, 
 researchers working in the field could measure fewer features per plant without losing accuracy. Our results have some limitations. The data set is small, and with only `{python} n_test` flowers
-in the test set, a single misclassification changes the accuracy by about 3.3%. We also tested only one type of model and three species, so our findings may not hold for other models or other irises.
+in the test set, a single misclassification changes the accuracy by about `{python} f"{100 / n_test:.1f}"` percentage points. We also tested only one type of model and three species, so our findings may not hold for other models or other irises.
 
 # Introduction
 
