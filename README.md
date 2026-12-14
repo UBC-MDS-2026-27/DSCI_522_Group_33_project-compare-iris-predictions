@@ -98,7 +98,9 @@ See [LICENSE.md](https://github.com/UBC-MDS-2026-27/DSCI_522_Group_33_project-co
 
 ## AI use statement
 
-We used Claude and ChatGPT to debug code errors and to proofread for grammar and typos before team members reviewed the code. For the Methods section of our report, we used Anthropic Claude Opus 5.5 to help create placeholders and TODOs to structure the section, which were subsequently filled in by the authors. All AI-generated content was reviewed and edited by the authors so that no placeholders or TODO statements were left in the final report.
+We used Claude and ChatGPT to debug code errors and to proofread for grammar and typos before team members reviewed the code. For the Methods section of our report, we used Anthropic Claude Opus 5.5 to help create placeholders and TODOs to structure the section, which were subsequently filled in by the authors. All AI-generated content was reviewed and edited by the authors so that no placeholders or TODO statements were left in the final report. 
+
+Claude was also used to remove pycache files and update the gitignore to prevent these files from being uploaded (a Claude co-authored commit is viewable in [#91](https://github.com/UBC-MDS-2026-27/DSCI_522_Group_33_project-compare-iris-predictions/pull/91). No other commits were made with generative AI. 
 
 No system files or CLAUDE.md files were used.
 
