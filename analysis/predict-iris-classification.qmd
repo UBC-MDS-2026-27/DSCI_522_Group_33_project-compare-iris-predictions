@@ -32,6 +32,10 @@ results_df = pd.read_csv("../results/tables/model_accuracy.csv")
 train_summary = pd.read_csv("../results/tables/train_summary.csv", index_col=0)
 sepal_confusion_matrix = pd.read_csv("../results/tables/sepal_confusion_matrix.csv", index_col=0)
 petal_confusion_matrix = pd.read_csv("../results/tables/petal_confusion_matrix.csv", index_col=0)
+c_values = pd.read_csv("../results/tables/c_values_tested.csv")["C"]
+# format as "0.001, 0.01, ..., 100 and 1000" for the text
+c_text = [f"{c:g}" for c in c_values]
+c_values_text = ", ".join(c_text[:-1]) + " and " + c_text[-1]
 
 n_flowers = len(iris)
 
@@ -155,7 +159,7 @@ Before any data exploration or preprocessing, we split the data, with 80% alloca
 
 ## Analysis
 
-Logistic regression, as implemented in scikit-learn [@pedregosa2011scikit], was used to build two classification models, one using sepal measurements and one using petal measurements, to compare which group of measurements better predicts iris species. Together, the two models use all four measurements in the data set. Both models were fitted with identical preprocessing (standardizing the features) and the same hyperparameter tuning (the inverse regularization strength, C, chosen using 5-fold cross-validation on the training set): the sepal model uses sepal length and sepal width, and the petal model uses petal length and petal width. Keeping everything else identical allowed us to attribute any difference in performance to the feature group.
+Logistic regression, as implemented in scikit-learn [@pedregosa2011scikit], was used to build two classification models, one using sepal measurements and one using petal measurements, to compare which group of measurements better predicts iris species. Together, the two models use all four measurements in the data set. Both models were fitted with identical preprocessing (standardizing the features) and the same hyperparameter tuning (the inverse regularization strength, C, chosen using 5-fold cross-validation on the training set): the sepal model uses sepal length and sepal width, and the petal model uses petal length and petal width. We tuned the inverse regularization strength, C, over `{python} len(c_values)` values (`{python} c_values_text`), and chose the value with the highest 5-fold cross-validation accuracy on the training set. Keeping everything else identical allowed us to attribute any difference in performance to the feature group.
 
 All four measurements are continuous and share the same units, but logistic regression’s regularization penalizes all coefficients equally, so we standardized each measurement to have a mean of 0 and a standard deviation of 1. The scaler is placed inside each model’s pipeline, so it is learned from the training data only, and within cross-validation from each fold’s training portion only. As a result, no information from the validation or test data leaks into it.
 

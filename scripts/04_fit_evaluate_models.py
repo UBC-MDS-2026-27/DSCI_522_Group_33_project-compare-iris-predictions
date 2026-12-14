@@ -78,6 +78,11 @@ def main(training_data, test_data, model_to, table_to):
 
     # define search space for tuning C, and specify cross-validation fold count
     param_grid = {"logisticregression__C": [0.001, 0.01, 0.1, 1, 10, 100, 1000]}
+
+    # save the C values tried, so the report can list them in its Methods section
+    pd.DataFrame({"C": param_grid["logisticregression__C"]}).to_csv(
+        os.path.join(table_to, "c_values_tested.csv"), index=False)
+
     cv_folds = 5  # the folds are not shuffled, so no seed is needed
 
     # function to tune and fit the model, given a feature group's preprocessor move to src/fit_evaluate_models.py
