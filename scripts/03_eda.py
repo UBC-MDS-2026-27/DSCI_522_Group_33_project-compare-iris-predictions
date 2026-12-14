@@ -91,7 +91,7 @@ def main(training_data, figure_to, table_to):
     )
 
     scatter_plots = (
-        (sepal_plot & petal_plot)
+        (sepal_plot | petal_plot)
         .configure_axis(labelFontSize=12, titleFontSize=14)
         .configure_legend(labelFontSize=12, titleFontSize=14)
         .configure_title(fontSize=16)
