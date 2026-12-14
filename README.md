@@ -46,49 +46,35 @@ docker compose pull
 
 Each command in the next sections starts a one-off container from this image. The `--rm` option removes that container when the command finishes, and every output is saved in the repository folder on your computer.
 
-### Run the analysis scripts
+### Run the whole analysis
 
-The analysis is split into four scripts in the `scripts/` folder. Run them in the order shown, because each script uses the files written by the script before it.
-
-The first script downloads the zipped Iris data from the UCI Machine Learning Repository and extracts it into `data/raw/`:
+Every step of the analysis is listed in the `Makefile`, so you can run the full pipeline inside the container with a single command:
 
 ```bash
-docker compose run --rm analysis-env uv run python scripts/01_download_data.py --url https://archive.ics.uci.edu/static/public/53/iris.zip --write-to data/raw
+docker compose run --rm analysis-env make all
 ```
 
-The second script cleans and validates the raw data, then splits it into a training set and a test set. It uses a fixed random seed, so the split is the same every time. It writes `iris_clean.csv`, `iris_train.csv` and `iris_test.csv` to `data/processed/`:
+The pipeline runs the four scripts in `scripts/` in order. It downloads the Iris data from the UCI Machine Learning Repository, which needs an internet connection. It then cleans, validates and splits the data, creates the exploratory figure and summary table, and trains and evaluates the petal and sepal models. Once the results are ready, it renders the report to `analysis/predict-iris-classification.html` and copies it to `docs/index.html`, where GitHub Pages publishes it.
+
+Make keeps track of which outputs are already up to date. When you run `make all` again, it only repeats the steps affected by a changed script or input file, and does nothing if nothing has changed. Each rule in the `Makefile` has a comment describing what it does.
+
+### Start again from scratch
+
+To remove all of the outputs the pipeline created, including the downloaded data, the processed data, the results and the rendered report, run:
 
 ```bash
-docker compose run --rm analysis-env uv run python scripts/02_clean_validate_split.py --raw-data data/raw/bezdekIris.data --write-to data/processed --seed 522
+docker compose run --rm analysis-env make clean
 ```
 
-The third script performs exploratory data analysis on the training set. It saves a scatter plot of the measurements by species to `results/figures/` and a summary table to `results/tables/`:
+After this, `make all` rebuilds everything from the beginning. The published copy of the report in `docs/` is not deleted, so GitHub Pages keeps working until the next `make all` replaces it.
+
+### Run the tests
+
+The scripts use functions from the `src/` folder, and each of these functions has its own pytest tests in the `tests/` folder. To run all of the tests inside the container, run:
 
 ```bash
-docker compose run --rm analysis-env uv run python scripts/03_eda.py --training-data data/processed/iris_train.csv --figure-to results/figures --table-to results/tables
+docker compose run --rm analysis-env uv run python -m pytest
 ```
-
-The fourth script fits the petal and sepal logistic regression models on the training data and evaluates them on the test data. It saves the fitted models to `results/models/`, and the accuracy table and confusion matrices to `results/tables/`:
-
-```bash
-docker compose run --rm analysis-env uv run python scripts/04_fit_evaluate_models.py --training-data data/processed/iris_train.csv --test-data data/processed/iris_test.csv --model-to results/models --table-to results/tables
-```
-
-### Render the report
-
-The report reads the figures and tables that the scripts saved in `results/`, so render it only after all four scripts have finished:
-
-```bash
-docker compose run --rm analysis-env uv run quarto render analysis/predict-iris-classification.qmd
-```
-
-The rendered report is written to `analysis/predict-iris-classification.html`. To update the version published on GitHub Pages, copy it into the `docs/` folder:
-
-```bash
-cp analysis/predict-iris-classification.html docs/index.html
-```
-
-On Windows, run this command in Git Bash or PowerShell. In Command Prompt, use `copy analysis\predict-iris-classification.html docs\index.html` instead.
 
 ## Contributing
 
