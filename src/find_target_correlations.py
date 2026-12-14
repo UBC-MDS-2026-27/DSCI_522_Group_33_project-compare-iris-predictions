@@ -51,4 +51,34 @@ def find_target_correlations(data, target, threshold):
       feature class  correlation
     0       a     x          1.0
     """
-    raise NotImplementedError
+    if not isinstance(data, pd.DataFrame):
+        raise TypeError("data must be a pandas DataFrame.")
+    non_numeric = data.select_dtypes(exclude="number").columns
+    if len(non_numeric) > 0:
+        raise TypeError(f"These columns are not numeric: {', '.join(non_numeric)}")
+    if not isinstance(target, pd.Series):
+        raise TypeError("target must be a pandas Series.")
+    if len(target) != len(data):
+        raise ValueError("target must have one value per row of data.")
+    if target.nunique() < 2:
+        raise ValueError("target must have at least two classes.")
+    if not 0 <= threshold <= 1:
+        raise ValueError("threshold must be between 0 and 1.")
+
+    pairs = []
+    for target_class in target.unique():
+        # 1 for this class and 0 for the others, matched to data by position
+        is_class = pd.Series(
+            (target == target_class).to_numpy().astype(int), index=data.index
+        )
+        correlations = data.corrwith(is_class).abs()
+        pairs += [
+            (feature, target_class, correlation)
+            for feature, correlation in correlations.items()
+            if correlation > threshold
+        ]
+    return (
+        pd.DataFrame(pairs, columns=["feature", "class", "correlation"])
+        .sort_values("correlation", ascending=False)
+        .reset_index(drop=True)
+    )
