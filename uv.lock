@@ -436,6 +436,11 @@ dependencies = [
     { name = "vl-convert-python" },
 ]
 
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "altair", specifier = "==6.3.0" },
@@ -454,6 +459,9 @@ requires-dist = [
     { name = "scikit-learn", specifier = "==1.9.1" },
     { name = "vl-convert-python", specifier = "==1.9.0.post1" },
 ]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pytest", specifier = "==9.2.0" }]
 
 [[package]]
 name = "executing"

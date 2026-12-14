@@ -29,8 +29,8 @@ all: publish
 
 
 # 1. Download the zipped Iris data from UCI and extract it into data/raw/.
-# Reruns if the download script changes.
-data/raw/bezdekIris.data: scripts/01_download_data.py
+# Reruns if the download script or the function it uses changes.
+data/raw/bezdekIris.data: scripts/01_download_data.py src/download_and_extract_zip.py
 	uv run python scripts/01_download_data.py \
 		--url $(DATA_URL) \
 		--write-to data/raw
