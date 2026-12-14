@@ -155,11 +155,13 @@ docker compose pull
 
 Then merge the branch into `main` in a pull request.
 
-### Publishing the report
+### Publishing the website
 
-The report on GitHub Pages is a copy of the rendered report in `docs/index.html`.
-`make all` renders the report and copies it there for you,
-so after running it, commit and push the updated `docs/index.html`.
+GitHub Pages serves the project website from the `docs/` folder:
+the homepage (`index.qmd`, which includes `README.md`), the report in HTML and PDF,
+and the about page (`about.qmd`). `_quarto.yml` lists these pages and the menu bar.
+`make all` builds the whole website into `docs/` with `quarto render`,
+so after running it, commit and push the updated `docs/` folder.
 
 ### Contributing if you are not on the core team
 

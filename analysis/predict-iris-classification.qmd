@@ -17,6 +17,9 @@ format:
     embed-resources: true
     toc: true
     toc-depth: 3
+  # a PDF version too; Quarto links to it from the HTML page
+  typst:
+    toc: true
 bibliography: references.bib
 execute:
   # show the output of the code, but not the code itself
@@ -84,7 +87,7 @@ and shape of parts like these, and because they can be measured with a ruler,
 they offer a simple and objective way to describe a flower.
 
 ![The three iris species in the data set, with a petal and a sepal labelled on
-each flower. Image source: [@anand2024].](img/iris_species.png){#fig-iris-species width=90%}
+each flower. Image source: [@anand2024].](img/iris_species.png){#fig-iris-species width=90% fig-alt="Photos of an Iris setosa, an Iris versicolor and an Iris virginica flower, each with one petal and one sepal labelled."}
 
 The data we used has a long history. In the 1930s, the botanist Edgar Anderson
 measured the sepals and petals of irises to study how closely related species
@@ -184,7 +187,7 @@ train_summary
 
 In the petal plot (@fig-species-scatter), the three species form fairly distinct clusters, with setosa clearly separated and only a small overlap between versicolor and virginica. In the sepal plot, setosa is still distinct, but versicolor and virginica overlap substantially. This suggests the petal measurements may predict species better than the sepal measurements, which is what our models try to answer directly.
 
-![Sepal measurements (left) and petal measurements (right) of the flowers in the training data, coloured by species.](../results/figures/species_scatter_plots.png){#fig-species-scatter width=100%}
+![Sepal measurements (left) and petal measurements (right) of the flowers in the training data, coloured by species.](../results/figures/species_scatter_plots.png){#fig-species-scatter width=100% fig-alt="Two scatter plots of the training data, coloured by species. Left: sepal width against sepal length, where setosa is separate but versicolor and virginica overlap. Right: petal width against petal length, where the three species form distinct clusters with only a small overlap between versicolor and virginica."}
 
 The petal model performed better than the sepal model on this test split (@tbl-model-accuracy). It correctly classified `{python} petal_correct` of `{python} n_test` flowers, compared with  `{python} sepal_correct` of `{python} n_test` for the sepal model. The confusion matrices show which species were misclassified (@tbl-sepal-confusion and @tbl-petal-confusion).
 
