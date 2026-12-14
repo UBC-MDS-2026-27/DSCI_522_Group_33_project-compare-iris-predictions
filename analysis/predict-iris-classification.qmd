@@ -139,7 +139,7 @@ Table 1: Mean (standard deviation) of each measurement by species in the trainin
 
 In the petal plot, the three species form fairly distinct clusters, with setosa clearly separated and only a small overlap between versicolor and virginica. In the sepal plot, setosa is still distinct, but versicolor and virginica overlap substantially. This suggests the petal measurements may predict species better than the sepal measurements, which is what our models try to answer directly.
 
-![Figure 1: Sepal measurements (top) and petal measurements (bottom) of the flowers in the training data, coloured by species.](../results/figures/species_scatter_plots.png)
+![Figure 1: Sepal measurements (left) and petal measurements (right) of the flowers in the training data, coloured by species.](../results/figures/species_scatter_plots.png)
 
 The petal model performed better than the sepal model on this test split (Table 2). It correctly classified 29 of 30 flowers, compared with 23 of 30 for the sepal model. The confusion matrices show which species were misclassified (Tables 3 and 4).
 
